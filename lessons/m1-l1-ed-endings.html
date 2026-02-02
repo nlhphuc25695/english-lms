@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: -ed Endings Pronunciation | English LMS</title>
+    <meta name="description" content="Học cách phát âm 3 dạng đuôi -ed: /ɪd/, /t/, và /d//">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-md);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-blue);
+            margin-bottom: var(--space-md);
+        }
+
+        .rule-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent-blue);
+            padding: var(--space-lg);
+            margin: var(--space-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .example-word {
+            background: var(--bg-elevated);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .example-word .word {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .example-word .phonetic {
+            font-size: 0.875rem;
+            color: var(--accent-purple);
+            margin-top: var(--space-xs);
+        }
+
+        .practice-box {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .practice-box h4 {
+            color: var(--accent-green);
+            margin-bottom: var(--space-md);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(247, 129, 102, 0.1) 0%, rgba(240, 198, 116, 0.1) 100%);
+            border: 1px solid rgba(247, 129, 102, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .audio-player {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+
+        .audio-player button {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .audio-player button:hover {
+            transform: scale(1.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-md) 0;
+        }
+
+        th,
+        td {
+            padding: var(--space-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        th {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        .highlight {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .highlight-green {
+            color: var(--accent-green);
+        }
+
+        .highlight-purple {
+            color: var(--accent-purple);
+        }
+
+        .highlight-orange {
+            color: var(--accent-orange);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .back-link:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../index.html" class="nav-link">
+                                <span class="nav-link-icon">🏠</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-section-title">Module 1</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="m1-l1-ed-endings.html" class="nav-link active">
+                                <span class="nav-link-icon">1</span>
+                                <span>-ed Endings</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="m1-l2-vocabulary.html" class="nav-link">
+                                <span class="nav-link-icon">2</span>
+                                <span>Vocabulary</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="m1-l3-quiz.html" class="nav-link">
+                                <span class="nav-link-icon">3</span>
+                                <span>Quiz</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="user-profile">
+                    <div class="user-avatar">P</div>
+                    <div class="user-info">
+                        <div class="user-name">Phúc Nguyễn</div>
+                        <div class="user-level">A2+ → B1+</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <a href="../modules/module-1.html" class="back-link">← Module 1: Pronunciation</a>
+
+            <div class="lesson-content">
+                <!-- Lesson Header -->
+                <header class="lesson-header animate-fade-in">
+                    <div class="lesson-type-badge">
+                        <span class="badge badge-blue">📖 Reading</span>
+                        <span class="badge badge-purple">15 min</span>
+                        <span class="badge badge-green">50 XP</span>
+                    </div>
+                    <h1>-ed Endings Pronunciation</h1>
+                    <p class="text-secondary">Phát âm đuôi -ed</p>
+                    <p>Học cách phát âm chính xác 3 dạng đuôi -ed trong tiếng Anh: /ɪd/, /t/, và /d/. Đây là một trong
+                        những lỗi phổ biến nhất của người Việt học tiếng Anh.</p>
+                </header>
+
+                <!-- Content Sections -->
+                <section class="content-section">
+                    <h3>📌 Tại sao phải học phát âm -ed?</h3>
+                    <p>Trong đánh giá của bạn, phát âm đuôi -ed đã được nhận xét là điểm cần cải thiện. Ví dụ, cụm "got
+                        married" đôi khi bị nuốt âm đuôi.</p>
+                    <p>Khi bạn phát âm đuôi -ed không rõ ràng, người nghe sẽ:</p>
+                    <ul style="list-style: disc; margin-left: var(--space-xl); color: var(--text-secondary);">
+                        <li>Không biết bạn đang nói về quá khứ hay hiện tại</li>
+                        <li>Hiểu nhầm nghĩa của câu</li>
+                        <li>Đánh giá khả năng tiếng Anh của bạn thấp hơn thực tế</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h3>📚 Ba quy tắc phát âm -ed</h3>
+
+                    <!-- Rule 1 -->
+                    <div class="rule-box">
+                        <h4 class="highlight-purple">Rule 1: Phát âm /ɪd/ (như "id")</h4>
+                        <p><strong>Khi nào:</strong> Sau động từ kết thúc bằng âm /t/ hoặc /d/</p>
+                        <p><strong>Giải thích:</strong> Vì đã có âm /t/ hoặc /d/ ở cuối, nên cần thêm nguyên âm /ɪ/ để
+                            tách biệt hai âm.</p>
+                    </div>
+
+                    <div class="examples-grid">
+                        <div class="example-word">
+                            <div class="word">target<span class="highlight-purple">ed</span></div>
+                            <div class="phonetic">/ˈtɑːɡɪtɪd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">add<span class="highlight-purple">ed</span></div>
+                            <div class="phonetic">/ˈædɪd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">updat<span class="highlight-purple">ed</span></div>
+                            <div class="phonetic">/ʌpˈdeɪtɪd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">decid<span class="highlight-purple">ed</span></div>
+                            <div class="phonetic">/dɪˈsaɪdɪd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">want<span class="highlight-purple">ed</span></div>
+                            <div class="phonetic">/ˈwɒntɪd/</div>
+                        </div>
+                    </div>
+
+                    <!-- Rule 2 -->
+                    <div class="rule-box" style="border-color: var(--accent-blue);">
+                        <h4 class="highlight">Rule 2: Phát âm /t/ (như "t")</h4>
+                        <p><strong>Khi nào:</strong> Sau âm vô thanh (voiceless): /p/, /k/, /f/, /s/, /ʃ/, /tʃ/</p>
+                        <p><strong>Mẹo nhớ:</strong> Đặt tay lên cổ họng - nếu không rung khi phát âm âm cuối, dùng /t/
+                        </p>
+                    </div>
+
+                    <div class="examples-grid">
+                        <div class="example-word">
+                            <div class="word">launch<span class="highlight">ed</span></div>
+                            <div class="phonetic">/lɔːntʃt/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">reach<span class="highlight">ed</span></div>
+                            <div class="phonetic">/riːtʃt/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">increas<span class="highlight">ed</span></div>
+                            <div class="phonetic">/ɪnˈkriːst/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">stopp<span class="highlight">ed</span></div>
+                            <div class="phonetic">/stɒpt/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">watch<span class="highlight">ed</span></div>
+                            <div class="phonetic">/wɒtʃt/</div>
+                        </div>
+                    </div>
+
+                    <!-- Rule 3 -->
+                    <div class="rule-box" style="border-color: var(--accent-green);">
+                        <h4 class="highlight-green">Rule 3: Phát âm /d/ (như "d")</h4>
+                        <p><strong>Khi nào:</strong> Sau nguyên âm và các âm hữu thanh (voiced) khác</p>
+                        <p><strong>Mẹo nhớ:</strong> Đặt tay lên cổ họng - nếu rung khi phát âm âm cuối, dùng /d/</p>
+                    </div>
+
+                    <div class="examples-grid">
+                        <div class="example-word">
+                            <div class="word">engag<span class="highlight-green">ed</span></div>
+                            <div class="phonetic">/ɪnˈɡeɪdʒd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">improv<span class="highlight-green">ed</span></div>
+                            <div class="phonetic">/ɪmˈpruːvd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">analyz<span class="highlight-green">ed</span></div>
+                            <div class="phonetic">/ˈænəlaɪzd/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">call<span class="highlight-green">ed</span></div>
+                            <div class="phonetic">/kɔːld/</div>
+                        </div>
+                        <div class="example-word">
+                            <div class="word">open<span class="highlight-green">ed</span></div>
+                            <div class="phonetic">/ˈəʊpənd/</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Summary Table -->
+                <section class="content-section">
+                    <h3>📊 Bảng tổng hợp</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Đuôi -ed</th>
+                                <th>Sau âm</th>
+                                <th>Ví dụ Marketing</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong class="highlight-purple">/ɪd/</strong></td>
+                                <td>/t/, /d/</td>
+                                <td>targeted, updated, added</td>
+                            </tr>
+                            <tr>
+                                <td><strong class="highlight">/t/</strong></td>
+                                <td>/p/, /k/, /f/, /s/, /ʃ/, /tʃ/</td>
+                                <td>launched, reached, increased</td>
+                            </tr>
+                            <tr>
+                                <td><strong class="highlight-green">/d/</strong></td>
+                                <td>Nguyên âm, âm hữu thanh</td>
+                                <td>engaged, improved, analyzed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Practice -->
+                <div class="practice-box">
+                    <h4>🎯 Bài tập thực hành</h4>
+                    <p>Đọc to các câu sau, chú ý phát âm đuôi -ed:</p>
+                    <ol style="margin-left: var(--space-xl); color: var(--text-secondary);">
+                        <li style="margin-bottom: var(--space-md);">"We <strong>launched</strong> the campaign and
+                            <strong>increased</strong> engagement."</li>
+                        <li style="margin-bottom: var(--space-md);">"The ads <strong>targeted</strong> young
+                            professionals who <strong>engaged</strong> with our content."</li>
+                        <li style="margin-bottom: var(--space-md);">"Sales <strong>improved</strong> after we
+                            <strong>updated</strong> the landing page."</li>
+                    </ol>
+                    <p class="text-muted" style="margin-top: var(--space-lg);">💡 Tip: Ghi âm giọng nói của bạn và so
+                        sánh với native speaker!</p>
+                </div>
+
+                <!-- Tip Box -->
+                <div class="tip-box">
+                    <strong>🔥 Mẹo từ đánh giá của bạn:</strong>
+                    <p style="margin-top: var(--space-sm);">Bạn thường "nuốt" âm đuôi khi nói nhanh. Hãy luyện tập từng
+                        từ một, sau đó ghép thành câu. Dành 5 phút mỗi sáng để đọc to 10 từ có đuôi -ed.</p>
+                </div>
+
+                <!-- Lesson Navigation -->
+                <div class="lesson-nav">
+                    <div>
+                        <button class="btn btn-secondary" disabled>← Bài trước</button>
+                    </div>
+                    <button class="btn btn-success btn-lg" id="complete-lesson">
+                        ✓ Hoàn thành bài học
+                    </button>
+                    <div>
+                        <a href="m1-l2-vocabulary.html" class="btn btn-primary">Bài tiếp →</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <button class="mobile-menu-btn" id="menu-toggle">☰</button>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+
+    <script>
+        const LESSON_ID = 'm1-l1';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if already completed
+            if (Progress.isLessonCompleted(LESSON_ID)) {
+                const btn = document.getElementById('complete-lesson');
+                btn.textContent = '✓ Đã hoàn thành';
+                btn.disabled = true;
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-secondary');
+            }
+
+            // Complete lesson handler
+            document.getElementById('complete-lesson').addEventListener('click', function () {
+                Progress.completeLesson(LESSON_ID);
+                this.textContent = '✓ Đã hoàn thành';
+                this.disabled = true;
+                this.classList.remove('btn-success');
+                this.classList.add('btn-secondary');
+
+                // Show notification
+                App.showNotification('🎉 +50 XP! Bài học hoàn thành!', 'success');
+            });
+        });
+    </script>
+</body>
+
+</html>

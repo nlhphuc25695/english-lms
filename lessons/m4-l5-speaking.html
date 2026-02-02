@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 5: Practice Presentation | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            text-align: center;
+        }
+
+        .speaking-section {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .prompt-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .prompt-number {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .prompt-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            line-height: 1.5;
+        }
+
+        .prompt-hint {
+            color: var(--accent-orange);
+            font-style: italic;
+            font-size: 0.9375rem;
+        }
+
+        .recording-area {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .record-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: var(--space-xl) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record-btn.idle {
+            background: linear-gradient(135deg, #D29922 0%, #F0883E 100%);
+        }
+
+        .record-btn.recording {
+            background: linear-gradient(135deg, #F78166 0%, #FF6B6B 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        .record-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(247, 129, 102, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(247, 129, 102, 0);
+            }
+        }
+
+        .recording-status {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            margin-top: var(--space-md);
+        }
+
+        .recording-timer {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            font-family: monospace;
+        }
+
+        .audio-playback {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+            display: none;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent-green);
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .waveform {
+            flex: 1;
+            height: 40px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .waveform-bar {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-orange);
+            border-radius: 2px;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(210, 153, 34, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(210, 153, 34, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xl);
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+        }
+
+        .progress-dot.active {
+            background: var(--accent-orange);
+        }
+
+        .progress-dot.completed {
+            background: var(--accent-green);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 4</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m4-l1-structure.html" class="nav-link">1. Structure</a></li>
+                        <li class="nav-item"><a href="m4-l2-openings.html" class="nav-link">2. Openings</a></li>
+                        <li class="nav-item"><a href="m4-l3-phrases.html" class="nav-link">3. Phrases</a></li>
+                        <li class="nav-item"><a href="m4-l4-data-viz.html" class="nav-link">4. Data Viz</a></li>
+                        <li class="nav-item"><a href="m4-l5-speaking.html" class="nav-link active">5. Speaking</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-4.html" class="back-link">← Module 4: Presentation Skills</a>
+            <header class="lesson-header animate-fade-in">
+                <div style="display:flex;gap:var(--space-sm);justify-content:center;margin-bottom:var(--space-md)">
+                    <span class="badge badge-orange">🗣️ Speaking</span>
+                    <span class="badge badge-purple">20 min</span>
+                    <span class="badge badge-green">80 XP</span>
+                </div>
+                <h1>Practice Presentation</h1>
+                <p class="text-secondary">Thực hành Thuyết trình</p>
+                <p>Ghi âm các phần opening, transition và closing của bài thuyết trình.</p>
+            </header>
+
+            <section class="speaking-section">
+                <div class="tips-section">
+                    <h4 style="color:var(--accent-orange);margin-bottom:var(--space-md)">💡 Mẹo Thuyết Trình</h4>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li>Nói chậm, rõ ràng - không vội</li>
+                        <li>Pause 2-3 giây giữa các phần</li>
+                        <li>Nhấn mạnh từ khóa quan trọng</li>
+                        <li>Tưởng tượng đang nói trước khán giả thật</li>
+                    </ul>
+                </div>
+
+                <div class="progress-dots" id="progress-dots"></div>
+
+                <div class="prompt-card" id="prompt-card">
+                    <div class="prompt-number">Phần <span id="current-prompt">1</span>/5</div>
+                    <div class="prompt-text" id="prompt-text"></div>
+                    <div class="prompt-hint" id="prompt-hint"></div>
+                </div>
+
+                <div class="recording-area">
+                    <button class="record-btn idle" id="record-btn">🎙️</button>
+                    <div class="recording-status" id="recording-status">Nhấn để bắt đầu ghi âm</div>
+                    <div class="recording-timer" id="recording-timer" style="display:none">00:00</div>
+                </div>
+
+                <div class="audio-playback" id="audio-playback">
+                    <h4 style="margin-bottom:var(--space-md)">🔊 Bản ghi âm của bạn</h4>
+                    <div class="audio-controls">
+                        <button class="play-btn" id="play-btn">▶</button>
+                        <div class="waveform" id="waveform"></div>
+                        <span id="audio-duration">0:00</span>
+                    </div>
+                    <audio id="audio-player" style="display:none"></audio>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="prev-btn" disabled>← Phần trước</button>
+                    <button class="btn btn-outline" id="retry-btn" style="display:none">🔄 Ghi lại</button>
+                    <button class="btn btn-primary" id="next-btn">Phần tiếp →</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm4-l5';
+        const prompts = [
+            { text: "Opening: Chào hỏi và giới thiệu chủ đề", hint: "VD: Good morning everyone. Today I'd like to present our Q4 marketing results." },
+            { text: "Agenda: Nêu các phần sẽ trình bày", hint: "VD: I'll be covering three main areas: performance metrics, key insights, and recommendations." },
+            { text: "Data Point: Mô tả một biểu đồ hoặc số liệu", hint: "VD: As you can see from this chart, our conversion rate increased by 25% compared to last quarter." },
+            { text: "Transition: Chuyển sang phần tiếp theo", hint: "VD: This brings me to my next point... / Moving on to our recommendations..." },
+            { text: "Closing: Tóm tắt và kết luận", hint: "VD: To summarize, we've seen strong growth. I recommend we increase our digital budget by 20%. Are there any questions?" }
+        ];
+
+        let currentIndex = 0;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordings = [];
+        let isRecording = false;
+        let timerInterval = null;
+        let recordingTime = 0;
+
+        function renderPrompt() {
+            const prompt = prompts[currentIndex];
+            document.getElementById('current-prompt').textContent = currentIndex + 1;
+            document.getElementById('prompt-text').textContent = prompt.text;
+            document.getElementById('prompt-hint').textContent = prompt.hint;
+
+            const dotsHtml = prompts.map((_, i) => {
+                let className = 'progress-dot';
+                if (i < currentIndex || recordings[i]) className += ' completed';
+                else if (i === currentIndex) className += ' active';
+                return `<div class="${className}"></div>`;
+            }).join('');
+            document.getElementById('progress-dots').innerHTML = dotsHtml;
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').textContent = currentIndex === prompts.length - 1 ? 'Hoàn thành ✓' : 'Phần tiếp →';
+
+            if (recordings[currentIndex]) {
+                showPlayback(recordings[currentIndex]);
+                document.getElementById('retry-btn').style.display = 'inline-flex';
+            } else {
+                document.getElementById('audio-playback').style.display = 'none';
+                document.getElementById('retry-btn').style.display = 'none';
+            }
+        }
+
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    recordings[currentIndex] = audioUrl;
+                    showPlayback(audioUrl);
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordingTime = 0;
+
+                document.getElementById('record-btn').className = 'record-btn recording';
+                document.getElementById('record-btn').textContent = '⏹️';
+                document.getElementById('recording-status').textContent = 'Đang ghi âm...';
+                document.getElementById('recording-timer').style.display = 'block';
+
+                timerInterval = setInterval(() => {
+                    recordingTime++;
+                    const mins = Math.floor(recordingTime / 60).toString().padStart(2, '0');
+                    const secs = (recordingTime % 60).toString().padStart(2, '0');
+                    document.getElementById('recording-timer').textContent = `${mins}:${secs}`;
+                }, 1000);
+
+            } catch (err) {
+                alert('Không thể truy cập microphone. Vui lòng cho phép trình duyệt sử dụng microphone.');
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                clearInterval(timerInterval);
+
+                document.getElementById('record-btn').className = 'record-btn idle';
+                document.getElementById('record-btn').textContent = '🎙️';
+                document.getElementById('recording-status').textContent = 'Nhấn để ghi âm lại';
+                document.getElementById('recording-timer').style.display = 'none';
+                document.getElementById('retry-btn').style.display = 'inline-flex';
+            }
+        }
+
+        function showPlayback(audioUrl) {
+            const playback = document.getElementById('audio-playback');
+            const player = document.getElementById('audio-player');
+            const waveform = document.getElementById('waveform');
+
+            player.src = audioUrl;
+            playback.style.display = 'block';
+
+            waveform.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'waveform-bar';
+                bar.style.left = `${i * 2}%`;
+                bar.style.height = `${20 + Math.random() * 60}%`;
+                waveform.appendChild(bar);
+            }
+
+            player.onloadedmetadata = () => {
+                const duration = Math.round(player.duration);
+                document.getElementById('audio-duration').textContent = `0:${duration.toString().padStart(2, '0')}`;
+            };
+        }
+
+        function togglePlay() {
+            const player = document.getElementById('audio-player');
+            const playBtn = document.getElementById('play-btn');
+
+            if (player.paused) {
+                player.play();
+                playBtn.textContent = '⏸';
+            } else {
+                player.pause();
+                playBtn.textContent = '▶';
+            }
+        }
+
+        function nextPrompt() {
+            if (currentIndex < prompts.length - 1) {
+                currentIndex++;
+                renderPrompt();
+            } else {
+                completeLesson();
+            }
+        }
+
+        function prevPrompt() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderPrompt();
+            }
+        }
+
+        function completeLesson() {
+            const completedCount = recordings.filter(r => r).length;
+            if (completedCount < 3) {
+                if (!confirm(`Bạn mới ghi âm ${completedCount}/5 phần. Vẫn muốn hoàn thành?`)) return;
+            }
+
+            Progress.completeLesson(LESSON_ID);
+
+            document.querySelector('.speaking-section').innerHTML = `
+                <div class="prompt-card" style="padding:var(--space-3xl)">
+                    <div style="font-size:4rem;margin-bottom:var(--space-lg)">🎉</div>
+                    <h2>Xuất sắc!</h2>
+                    <p class="text-secondary">Bạn đã hoàn thành Module 4: Presentation Skills!</p>
+                    <div style="margin:var(--space-xl) 0;display:flex;justify-content:center;gap:var(--space-2xl)">
+                        <div><div style="font-size:2rem;color:var(--accent-green)">${completedCount}/5</div><div style="color:var(--text-muted)">Phần ghi âm</div></div>
+                        <div><div style="font-size:2rem;color:var(--accent-orange)">+80</div><div style="color:var(--text-muted)">XP kiếm được</div></div>
+                    </div>
+                    <div style="display:flex;gap:var(--space-md);justify-content:center;margin-top:var(--space-xl)">
+                        <button class="btn btn-secondary" onclick="location.reload()">🔄 Luyện lại</button>
+                        <a href="../modules/module-5.html" class="btn btn-primary btn-lg">Module 5: Advanced →</a>
+                    </div>
+                </div>
+            `;
+            App.showNotification('🎉 +80 XP! Module 4 hoàn thành!', 'success');
+        }
+
+        document.getElementById('record-btn').addEventListener('click', () => {
+            if (isRecording) stopRecording();
+            else startRecording();
+        });
+        document.getElementById('play-btn').addEventListener('click', togglePlay);
+        document.getElementById('next-btn').addEventListener('click', nextPrompt);
+        document.getElementById('prev-btn').addEventListener('click', prevPrompt);
+        document.getElementById('retry-btn').addEventListener('click', () => {
+            recordings[currentIndex] = null;
+            document.getElementById('audio-playback').style.display = 'none';
+            document.getElementById('retry-btn').style.display = 'none';
+            document.getElementById('recording-status').textContent = 'Nhấn để bắt đầu ghi âm';
+        });
+        document.getElementById('audio-player').addEventListener('ended', () => {
+            document.getElementById('play-btn').textContent = '▶';
+        });
+
+        document.addEventListener('DOMContentLoaded', renderPrompt);
+    </script>
+</body>
+
+</html>

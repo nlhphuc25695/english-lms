@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 4: Closing & Follow-up | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-yellow);
+            margin-bottom: var(--space-md);
+        }
+
+        .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .phrase-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+        }
+
+        .phrase-en {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .phrase-vi {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .email-template {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+            border: 1px solid var(--border-default);
+        }
+
+        .email-header {
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: var(--space-md);
+        }
+
+        .email-body {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .step-box {
+            background: linear-gradient(135deg, rgba(187, 128, 9, 0.1) 0%, rgba(210, 153, 34, 0.1) 100%);
+            border: 1px solid rgba(210, 153, 34, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 6</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m6-l1-relationship.html" class="nav-link">1. Relationship</a></li>
+                        <li class="nav-item"><a href="m6-l2-vocab.html" class="nav-link">2. Vocabulary</a></li>
+                        <li class="nav-item"><a href="m6-l3-disagreement.html" class="nav-link">3. Disagreement</a></li>
+                        <li class="nav-item"><a href="m6-l4-closing.html" class="nav-link active">4. Closing</a></li>
+                        <li class="nav-item"><a href="m6-l5-roleplay.html" class="nav-link">5. Role-play</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-6.html" class="back-link">← Module 6: Client Negotiation</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-yellow">📖 Reading</span>
+                        <span class="badge badge-blue">20 min</span>
+                        <span class="badge badge-green">60 XP</span>
+                    </div>
+                    <h1>Closing Deals & Follow-up</h1>
+                    <p class="text-secondary">Chốt Thỏa thuận & Theo dõi</p>
+                    <p>Học cách kết thúc negotiation thành công và duy trì quan hệ sau deal.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>✅ Tín hiệu Sẵn sàng Chốt</h3>
+                    <div class="step-box">
+                        <h4 style="margin-bottom:var(--space-md)">Khi khách hàng hỏi những câu như:</h4>
+                        <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                            <li>"When could you start?" - Khi nào có thể bắt đầu?</li>
+                            <li>"What are the payment terms?" - Điều khoản thanh toán thế nào?</li>
+                            <li>"Who would be our main contact?" - Ai là người liên hệ chính?</li>
+                            <li>"Can you send over the contract?" - Gửi hợp đồng được không?</li>
+                        </ul>
+                        <p style="color:var(--accent-green);margin-top:var(--space-md)"><strong>→ Đây là tín hiệu họ đã
+                                sẵn sàng!</strong></p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>🎯 Closing Phrases</h3>
+
+                    <div class="phrase-card">
+                        <div class="phrase-en">"It sounds like we're aligned. Shall we move forward with the paperwork?"
+                        </div>
+                        <div class="phrase-vi">Có vẻ như chúng ta đã đồng thuận. Tiến hành thủ tục nhé?</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-en">"Great! I'll send over the contract today. Do you have any final
+                            questions?"</div>
+                        <div class="phrase-vi">Tuyệt! Tôi sẽ gửi hợp đồng hôm nay. Anh/chị còn câu hỏi nào không?</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-en">"We're excited to partner with you. Let's set up a kick-off meeting."
+                        </div>
+                        <div class="phrase-vi">Chúng tôi rất vui được hợp tác. Hãy sắp xếp một cuộc họp khởi động.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-en">"Based on our discussion, I believe this is a great fit. When would you
+                            like to get started?"</div>
+                        <div class="phrase-vi">Dựa trên thảo luận, tôi tin đây là sự phù hợp tuyệt vời. Khi nào anh muốn
+                            bắt đầu?</div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>📧 Follow-up Email Template</h3>
+
+                    <div class="email-template">
+                        <div class="email-header">Subject: Great Meeting Today - Next Steps</div>
+                        <div class="email-body">
+                            <p>Dear [Name],</p>
+                            <p style="margin:var(--space-md) 0">Thank you for taking the time to meet with me today. I
+                                really enjoyed our discussion about [topic/project].</p>
+                            <p style="margin:var(--space-md) 0">As promised, I've attached the proposal we discussed.
+                                The key highlights include:</p>
+                            <ul style="margin:var(--space-md) 0;margin-left:var(--space-xl)">
+                                <li>Scope of work</li>
+                                <li>Timeline: [dates]</li>
+                                <li>Investment: [price]</li>
+                            </ul>
+                            <p style="margin:var(--space-md) 0">Please let me know if you have any questions or if
+                                there's anything else you'd like me to clarify.</p>
+                            <p style="margin:var(--space-md) 0">Looking forward to your feedback!</p>
+                            <p>Best regards,<br>[Your Name]</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>📞 Follow-up Phrases</h3>
+
+                    <div class="phrase-grid">
+                        <div class="phrase-card">
+                            <div class="phrase-en">"I wanted to follow up on our conversation from last week."</div>
+                            <div class="phrase-vi">Tôi muốn theo dõi cuộc trò chuyện tuần trước.</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Have you had a chance to review the proposal?"</div>
+                            <div class="phrase-vi">Anh/chị đã có dịp xem đề xuất chưa?</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Is there any additional information I can provide?"</div>
+                            <div class="phrase-vi">Có thông tin bổ sung nào tôi có thể cung cấp không?</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"I'm happy to jump on a quick call if that would be helpful."</div>
+                            <div class="phrase-vi">Tôi sẵn lòng gọi nhanh nếu điều đó hữu ích.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="lesson-nav">
+                    <a href="m6-l3-disagreement.html" class="btn btn-secondary">← Bài trước</a>
+                    <button class="btn btn-primary btn-lg" id="complete-btn">Hoàn thành bài học ✓</button>
+                    <a href="m6-l5-roleplay.html" class="btn btn-secondary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm6-l4';
+        document.getElementById('complete-btn').addEventListener('click', function () {
+            Progress.completeLesson(LESSON_ID);
+            this.textContent = '✓ Đã hoàn thành';
+            this.disabled = true;
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-secondary');
+            App.showNotification('🎉 +60 XP! Bạn đã hoàn thành bài học!', 'success');
+        });
+        if (Progress.isLessonCompleted(LESSON_ID)) {
+            const btn = document.getElementById('complete-btn');
+            btn.textContent = '✓ Đã hoàn thành';
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        }
+    </script>
+</body>
+
+</html>

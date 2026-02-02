@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Pronunciation Boot Camp | English LMS</title>
+    <meta name="description"
+        content="Sửa lỗi phát âm đuôi -ed, ending sounds, và word linking để giao tiếp rõ ràng hơn">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.15) 0%, rgba(88, 166, 255, 0.05) 100%);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .module-hero-content {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .module-icon-large {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .module-hero-text h1 {
+            margin-bottom: var(--space-xs);
+        }
+
+        .module-hero-meta {
+            display: flex;
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+            color: var(--text-muted);
+        }
+
+        .lessons-section {
+            margin-top: var(--space-2xl);
+        }
+
+        .lesson-item .lesson-arrow {
+            color: var(--text-muted);
+            transition: transform var(--transition-fast);
+        }
+
+        .lesson-item:hover .lesson-arrow {
+            transform: translateX(4px);
+            color: var(--accent-blue);
+        }
+
+        .module-sidebar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            position: sticky;
+            top: var(--space-xl);
+        }
+
+        .module-sidebar h4 {
+            margin-bottom: var(--space-md);
+        }
+
+        .sidebar-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .sidebar-stat:last-child {
+            border-bottom: none;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: var(--space-xl);
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .module-sidebar {
+                position: static;
+            }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+            transition: color var(--transition-fast);
+        }
+
+        .back-link:hover {
+            color: var(--accent-blue);
+        }
+
+        .learning-objectives {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .objectives-list {
+            list-style: none;
+            margin-top: var(--space-md);
+        }
+
+        .objectives-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+        }
+
+        .objectives-list li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="../index.html" class="nav-link">
+                                <span class="nav-link-icon">🏠</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-section-title">Modules</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="module-1.html" class="nav-link active">
+                                <span class="nav-link-icon">🎙️</span>
+                                <span>Pronunciation</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="module-2.html" class="nav-link">
+                                <span class="nav-link-icon">📝</span>
+                                <span>Grammar</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="module-3.html" class="nav-link">
+                                <span class="nav-link-icon">💼</span>
+                                <span>Office Comm.</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="module-4.html" class="nav-link">
+                                <span class="nav-link-icon">🎯</span>
+                                <span>Presentations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="module-5.html" class="nav-link">
+                                <span class="nav-link-icon">🚀</span>
+                                <span>Advanced</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="module-6.html" class="nav-link">
+                                <span class="nav-link-icon">🤝</span>
+                                <span>Negotiation</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="user-profile">
+                    <div class="user-avatar">P</div>
+                    <div class="user-info">
+                        <div class="user-name">Phúc Nguyễn</div>
+                        <div class="user-level">A2+ Business → B1+</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <a href="../index.html" class="back-link">← Quay lại Dashboard</a>
+
+            <!-- Module Hero -->
+            <section class="module-hero animate-fade-in">
+                <div class="module-hero-content">
+                    <div class="module-icon-large">🎙️</div>
+                    <div class="module-hero-text">
+                        <span class="badge badge-blue">Tháng 1</span>
+                        <h1>Pronunciation Boot Camp</h1>
+                        <p class="text-secondary">Luyện Phát Âm Cơ Bản</p>
+                        <div class="module-hero-meta">
+                            <span>📚 5 bài học</span>
+                            <span>⏱️ 4 tuần</span>
+                            <span>⭐ 230 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="content-grid">
+                <div class="main-lessons">
+                    <!-- Learning Objectives -->
+                    <div class="learning-objectives">
+                        <h3>🎯 Mục tiêu học tập</h3>
+                        <ul class="objectives-list">
+                            <li>Phát âm chính xác 3 dạng đuôi -ed: /ɪd/, /t/, /d/</li>
+                            <li>Nối âm tự nhiên (word linking) trong câu</li>
+                            <li>Phát âm rõ ràng các ending sounds</li>
+                            <li>Áp dụng vào từ vựng marketing thường dùng</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lessons -->
+                    <section class="lessons-section">
+                        <h3 class="mb-lg">Danh sách bài học</h3>
+                        <div class="lesson-list stagger" id="lesson-list">
+                            <!-- Lessons will be rendered by JavaScript -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside>
+                    <div class="module-sidebar">
+                        <h4>📊 Tiến độ Module</h4>
+                        <div class="progress-bar progress-bar-lg mb-md">
+                            <div class="progress-bar-fill" id="module-progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-center text-muted" id="module-progress-text">0% hoàn thành</p>
+
+                        <div class="nav-divider"></div>
+
+                        <div class="sidebar-stat">
+                            <span>Bài học hoàn thành</span>
+                            <strong id="lessons-completed">0/5</strong>
+                        </div>
+                        <div class="sidebar-stat">
+                            <span>XP kiếm được</span>
+                            <strong id="xp-earned">0</strong>
+                        </div>
+                        <div class="sidebar-stat">
+                            <span>Thời gian học</span>
+                            <strong>~70 min</strong>
+                        </div>
+                    </div>
+
+                    <div class="module-sidebar mt-lg">
+                        <h4>💡 Tips</h4>
+                        <ul style="list-style: none; color: var(--text-secondary);">
+                            <li style="margin-bottom: var(--space-sm);">• Ghi âm giọng nói của bạn</li>
+                            <li style="margin-bottom: var(--space-sm);">• So sánh với native speaker</li>
+                            <li style="margin-bottom: var(--space-sm);">• Luyện tập mỗi ngày 10 phút</li>
+                            <li>• Sử dụng app ELSA Speak</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <button class="mobile-menu-btn" id="menu-toggle">☰</button>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+
+    <script>
+        // Module-specific code
+        const CURRENT_MODULE_ID = 1;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const module = courseData.modules.find(m => m.id === CURRENT_MODULE_ID);
+            if (!module) return;
+
+            // Render lessons
+            const lessonList = document.getElementById('lesson-list');
+            if (lessonList) {
+                lessonList.innerHTML = module.lessons.map((lesson, index) => {
+                    const isCompleted = Progress.isLessonCompleted(lesson.id);
+                    const typeIcon = App.getLessonTypeIcon(lesson.type);
+                    const lessonFile = lesson.file || `${lesson.id}.html`;
+
+                    return `
+                        <a href="../lessons/${lessonFile}" class="lesson-item ${isCompleted ? 'completed' : ''}">
+                            <div class="lesson-status ${isCompleted ? 'completed' : ''}">
+                                ${isCompleted ? '<svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>' : ''}
+                            </div>
+                            <div class="lesson-info">
+                                <div class="lesson-title">${index + 1}. ${lesson.title}</div>
+                                <div class="lesson-subtitle text-muted" style="font-size: 0.8125rem;">${lesson.titleVi}</div>
+                                <div class="lesson-meta">
+                                    <span class="lesson-type">${typeIcon} ${App.getLessonTypeName(lesson.type)}</span>
+                                    <span>⏱️ ${lesson.duration}</span>
+                                    <span>⭐ ${lesson.xp} XP</span>
+                                </div>
+                            </div>
+                            <div class="lesson-arrow">→</div>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            // Update progress
+            const progress = Progress.getModuleProgress(CURRENT_MODULE_ID);
+            const completedLessons = module.lessons.filter(l => Progress.isLessonCompleted(l.id)).length;
+
+            document.getElementById('module-progress-bar').style.width = progress + '%';
+            document.getElementById('module-progress-text').textContent = progress + '% hoàn thành';
+            document.getElementById('lessons-completed').textContent = `${completedLessons}/${module.lessons.length}`;
+
+            // Calculate XP earned
+            const xpEarned = module.lessons
+                .filter(l => Progress.isLessonCompleted(l.id))
+                .reduce((sum, l) => sum + (l.xp || 0), 0);
+            document.getElementById('xp-earned').textContent = xpEarned;
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Storytelling in Presentations | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-pink);
+            margin-bottom: var(--space-md);
+        }
+
+        .story-framework {
+            background: linear-gradient(135deg, rgba(219, 97, 162, 0.1) 0%, rgba(163, 113, 247, 0.1) 100%);
+            border: 1px solid rgba(219, 97, 162, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .story-step {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-lg);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .story-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .example-box {
+            background: var(--bg-elevated);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .phrase-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin: var(--space-sm) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 5</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m5-l1-qa.html" class="nav-link">1. Q&A</a></li>
+                        <li class="nav-item"><a href="m5-l2-difficult-questions.html" class="nav-link">2. Difficult
+                                Q</a></li>
+                        <li class="nav-item"><a href="m5-l3-storytelling.html" class="nav-link active">3.
+                                Storytelling</a></li>
+                        <li class="nav-item"><a href="m5-l4-power-techniques.html" class="nav-link">4. Techniques</a>
+                        </li>
+                        <li class="nav-item"><a href="m5-l5-full-practice.html" class="nav-link">5. Practice</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-5.html" class="back-link">← Module 5: Advanced Presentations</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-pink">📖 Reading</span>
+                        <span class="badge badge-blue">20 min</span>
+                        <span class="badge badge-green">60 XP</span>
+                    </div>
+                    <h1>Storytelling in Presentations</h1>
+                    <p class="text-secondary">Kể chuyện trong Thuyết trình</p>
+                    <p>Học cách sử dụng storytelling để làm bài thuyết trình hấp dẫn và đáng nhớ.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>📖 Tại sao Storytelling hiệu quả?</h3>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li>Con người nhớ stories tốt hơn data 22 lần</li>
+                        <li>Stories tạo kết nối cảm xúc với khán giả</li>
+                        <li>Giúp giải thích concepts phức tạp dễ hiểu hơn</li>
+                        <li>Làm cho bạn trở nên relatable và đáng tin cậy</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h3>🏗️ STAR Framework cho Business Stories</h3>
+
+                    <div class="story-framework">
+                        <div class="story-step">
+                            <div class="step-number">S</div>
+                            <div>
+                                <strong>Situation</strong> - Bối cảnh
+                                <p class="text-muted">Đặt bối cảnh: Khi nào? Ở đâu? Ai liên quan?</p>
+                            </div>
+                        </div>
+                        <div class="story-step">
+                            <div class="step-number">T</div>
+                            <div>
+                                <strong>Task/Tension</strong> - Thử thách
+                                <p class="text-muted">Vấn đề gì cần giải quyết? Thử thách là gì?</p>
+                            </div>
+                        </div>
+                        <div class="story-step">
+                            <div class="step-number">A</div>
+                            <div>
+                                <strong>Action</strong> - Hành động
+                                <p class="text-muted">Bạn/họ đã làm gì để giải quyết?</p>
+                            </div>
+                        </div>
+                        <div class="story-step">
+                            <div class="step-number">R</div>
+                            <div>
+                                <strong>Result</strong> - Kết quả
+                                <p class="text-muted">Kết quả như thế nào? Bài học rút ra?</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>✨ Ví dụ Business Story</h3>
+
+                    <div class="example-box">
+                        <p><strong style="color:var(--accent-pink)">[Situation]</strong> "Last quarter, we were working
+                            with a major retail client who had been struggling with declining foot traffic."</p>
+                        <p class="text-muted">Quý trước, chúng tôi làm việc với một khách hàng retail lớn đang gặp khó
+                            khăn với lưu lượng khách giảm.</p>
+                    </div>
+
+                    <div class="example-box">
+                        <p><strong style="color:var(--accent-orange)">[Task]</strong> "Their sales had dropped 30%
+                            year-over-year, and they were considering closing several locations."</p>
+                        <p class="text-muted">Doanh số của họ giảm 30% so với năm trước, và họ đang cân nhắc đóng cửa
+                            nhiều chi nhánh.</p>
+                    </div>
+
+                    <div class="example-box">
+                        <p><strong style="color:var(--accent-blue)">[Action]</strong> "We implemented a hyperlocal
+                            digital marketing campaign, targeting customers within a 5km radius with personalized
+                            offers."</p>
+                        <p class="text-muted">Chúng tôi triển khai chiến dịch digital marketing địa phương, nhắm target
+                            khách hàng trong bán kính 5km với ưu đãi cá nhân hóa.</p>
+                    </div>
+
+                    <div class="example-box">
+                        <p><strong style="color:var(--accent-green)">[Result]</strong> "Within 3 months, foot traffic
+                            increased by 45%, and they not only kept all locations open but also expanded to two new
+                            ones."</p>
+                        <p class="text-muted">Trong 3 tháng, lưu lượng khách tăng 45%, và họ không những giữ nguyên tất
+                            cả chi nhánh mà còn mở thêm 2 chi nhánh mới.</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>💬 Cụm từ Bắt đầu Story</h3>
+
+                    <div class="phrase-card">
+                        <strong>"Let me share a quick example..."</strong>
+                        <p class="text-muted">Để tôi chia sẻ một ví dụ nhanh...</p>
+                    </div>
+                    <div class="phrase-card">
+                        <strong>"I remember when we were working with..."</strong>
+                        <p class="text-muted">Tôi nhớ khi chúng tôi làm việc với...</p>
+                    </div>
+                    <div class="phrase-card">
+                        <strong>"This reminds me of a situation we faced..."</strong>
+                        <p class="text-muted">Điều này nhắc tôi nhớ đến tình huống chúng tôi gặp phải...</p>
+                    </div>
+                    <div class="phrase-card">
+                        <strong>"One of our clients experienced something similar..."</strong>
+                        <p class="text-muted">Một trong những khách hàng của chúng tôi trải nghiệm điều tương tự...</p>
+                    </div>
+                </section>
+
+                <div class="lesson-nav">
+                    <a href="m5-l2-difficult-questions.html" class="btn btn-secondary">← Bài trước</a>
+                    <button class="btn btn-primary btn-lg" id="complete-btn">Hoàn thành bài học ✓</button>
+                    <a href="m5-l4-power-techniques.html" class="btn btn-secondary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm5-l3';
+        document.getElementById('complete-btn').addEventListener('click', function () {
+            Progress.completeLesson(LESSON_ID);
+            this.textContent = '✓ Đã hoàn thành';
+            this.disabled = true;
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-secondary');
+            App.showNotification('🎉 +60 XP! Bạn đã hoàn thành bài học!', 'success');
+        });
+        if (Progress.isLessonCompleted(LESSON_ID)) {
+            const btn = document.getElementById('complete-btn');
+            btn.textContent = '✓ Đã hoàn thành';
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        }
+    </script>
+</body>
+
+</html>

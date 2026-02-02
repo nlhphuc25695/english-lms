@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 4: Agreeing & Disagreeing | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            text-align: center;
+        }
+
+        .speaking-section {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .prompt-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .prompt-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            line-height: 1.5;
+        }
+
+        .prompt-hint {
+            color: var(--accent-purple);
+            font-style: italic;
+            font-size: 0.9375rem;
+        }
+
+        .response-options {
+            display: grid;
+            gap: var(--space-md);
+            margin: var(--space-xl) 0;
+        }
+
+        .response-option {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .response-option:hover {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        .response-option.selected {
+            border-color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.1);
+        }
+
+        .response-label {
+            color: var(--accent-blue);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .response-text {
+            color: var(--text-primary);
+        }
+
+        .recording-area {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .record-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: var(--space-lg) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record-btn.idle {
+            background: linear-gradient(135deg, #58A6FF 0%, #A371F7 100%);
+        }
+
+        .record-btn.recording {
+            background: linear-gradient(135deg, #F78166 0%, #FF6B6B 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(247, 129, 102, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(247, 129, 102, 0);
+            }
+        }
+
+        .recording-status {
+            color: var(--text-secondary);
+            margin-top: var(--space-md);
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xl);
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+        }
+
+        .progress-dot.active {
+            background: var(--accent-blue);
+        }
+
+        .progress-dot.completed {
+            background: var(--accent-green);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 3</div>
+                    <ul class="nav-menu">
+                        <li><a href="m3-l1-email.html" class="nav-link">1. Email Writing</a></li>
+                        <li><a href="m3-l2-email-templates.html" class="nav-link">2. Email Templates</a></li>
+                        <li><a href="m3-l3-meetings.html" class="nav-link">3. Meeting Participation</a></li>
+                        <li><a href="m3-l4-speaking.html" class="nav-link active">4. Agreeing/Disagreeing</a></li>
+                        <li><a href="m3-l5-quiz.html" class="nav-link">5. Office Quiz</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-3.html" class="back-link">← Module 3: Office Communication</a>
+            <header class="lesson-header animate-fade-in">
+                <div style="display:flex;gap:var(--space-sm);justify-content:center;margin-bottom:var(--space-md)">
+                    <span class="badge badge-orange">🗣️ Speaking</span>
+                    <span class="badge badge-blue">15 min</span>
+                    <span class="badge badge-purple">50 XP</span>
+                </div>
+                <h1>Agreeing & Disagreeing Politely</h1>
+                <p class="text-secondary">Đồng ý & Không đồng ý Lịch sự</p>
+                <p>Luyện tập cách đồng ý và không đồng ý một cách chuyên nghiệp trong meeting.</p>
+            </header>
+
+            <section class="speaking-section">
+                <div class="progress-dots" id="progress-dots"></div>
+
+                <div class="prompt-card" id="prompt-card">
+                    <div style="color:var(--text-muted);margin-bottom:var(--space-sm)">Scenario <span
+                            id="current-scenario">1</span>/5</div>
+                    <div class="prompt-text" id="scenario-text"></div>
+                    <div class="prompt-hint" id="scenario-hint"></div>
+                </div>
+
+                <div class="response-options" id="response-options"></div>
+
+                <div class="recording-area">
+                    <p style="margin-bottom:var(--space-md);color:var(--text-secondary)">Đọc to câu trả lời bạn chọn:
+                    </p>
+                    <button class="record-btn idle" id="record-btn">🎙️</button>
+                    <div class="recording-status" id="recording-status">Nhấn để ghi âm</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="prev-btn" disabled>← Trước</button>
+                    <button class="btn btn-primary" id="next-btn">Tiếp →</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm3-l4';
+        const scenarios = [
+            {
+                text: "A colleague says: 'I think we should increase the marketing budget by 50%.'",
+                hint: "Bạn đồng ý với ý kiến này",
+                responses: [
+                    { type: "agree", text: "I completely agree. The data shows that more budget would improve our results." },
+                    { type: "agree", text: "That's a great point. I think a budget increase would really help." },
+                    { type: "partial", text: "I see your point. What specific channels would you focus on?" }
+                ]
+            },
+            {
+                text: "Your manager says: 'Let's delay the campaign launch until next month.'",
+                hint: "Bạn không đồng ý nhưng cần lịch sự",
+                responses: [
+                    { type: "disagree", text: "I see where you're coming from, but I'm concerned we might miss the peak season." },
+                    { type: "disagree", text: "I understand, though I think launching now could give us a competitive advantage." },
+                    { type: "alternative", text: "Could we perhaps do a soft launch now and the full launch next month?" }
+                ]
+            },
+            {
+                text: "A team member suggests: 'We should focus only on Facebook ads.'",
+                hint: "Bạn có ý kiến khác",
+                responses: [
+                    { type: "partial", text: "That's an interesting idea. However, I think we should also consider diversifying our channels." },
+                    { type: "disagree", text: "I see your point, but putting all our budget in one platform might be risky." },
+                    { type: "alternative", text: "What about allocating 60% to Facebook and 40% to other platforms?" }
+                ]
+            },
+            {
+                text: "In a meeting: 'I believe we need to hire two more team members.'",
+                hint: "Bạn hoàn toàn đồng ý",
+                responses: [
+                    { type: "agree", text: "I couldn't agree more. The workload has increased significantly." },
+                    { type: "agree", text: "Absolutely. We've been understaffed for months now." },
+                    { type: "support", text: "I totally support that. Let me know how I can help with the hiring process." }
+                ]
+            },
+            {
+                text: "Client asks: 'Can you deliver the project by Friday?'",
+                hint: "Deadline này khó khả thi",
+                responses: [
+                    { type: "negotiate", text: "That might be challenging. Would Monday work as an alternative?" },
+                    { type: "partial", text: "I understand the urgency. Could we deliver a partial version by Friday?" },
+                    { type: "honest", text: "To ensure quality, I'd recommend giving us until early next week." }
+                ]
+            }
+        ];
+
+        let currentIndex = 0, selectedResponse = null;
+        let mediaRecorder = null, isRecording = false;
+
+        function renderScenario() {
+            const s = scenarios[currentIndex];
+            document.getElementById('current-scenario').textContent = currentIndex + 1;
+            document.getElementById('scenario-text').textContent = s.text;
+            document.getElementById('scenario-hint').textContent = s.hint;
+
+            document.getElementById('response-options').innerHTML = s.responses.map((r, i) => `
+                <div class="response-option" data-index="${i}">
+                    <div class="response-label">${r.type === 'agree' ? '✓ Đồng ý' : r.type === 'disagree' ? '✗ Không đồng ý' : '🔄 Thay thế'}</div>
+                    <div class="response-text">"${r.text}"</div>
+                </div>
+            `).join('');
+
+            const dotsHtml = scenarios.map((_, i) => `<div class="progress-dot ${i < currentIndex ? 'completed' : i === currentIndex ? 'active' : ''}"></div>`).join('');
+            document.getElementById('progress-dots').innerHTML = dotsHtml;
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').textContent = currentIndex === scenarios.length - 1 ? 'Hoàn thành ✓' : 'Tiếp →';
+
+            selectedResponse = null;
+            document.querySelectorAll('.response-option').forEach(opt => {
+                opt.addEventListener('click', function () {
+                    document.querySelectorAll('.response-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedResponse = this.dataset.index;
+                });
+            });
+        }
+
+        async function toggleRecording() {
+            if (isRecording) {
+                mediaRecorder?.stop();
+                isRecording = false;
+                document.getElementById('record-btn').className = 'record-btn idle';
+                document.getElementById('record-btn').textContent = '🎙️';
+                document.getElementById('recording-status').textContent = 'Ghi âm xong!';
+            } else {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.start();
+                    isRecording = true;
+                    document.getElementById('record-btn').className = 'record-btn recording';
+                    document.getElementById('record-btn').textContent = '⏹️';
+                    document.getElementById('recording-status').textContent = 'Đang ghi âm...';
+                    mediaRecorder.onstop = () => stream.getTracks().forEach(t => t.stop());
+                } catch (err) {
+                    alert('Không thể truy cập microphone.');
+                }
+            }
+        }
+
+        function nextScenario() {
+            if (currentIndex < scenarios.length - 1) {
+                currentIndex++;
+                renderScenario();
+            } else {
+                completeLesson();
+            }
+        }
+
+        function completeLesson() {
+            Progress.completeLesson(LESSON_ID);
+            document.querySelector('.speaking-section').innerHTML = `
+                <div class="prompt-card" style="padding:var(--space-3xl)">
+                    <div style="font-size:4rem;margin-bottom:var(--space-lg)">🎉</div>
+                    <h2>Tuyệt vời!</h2>
+                    <p class="text-secondary">Bạn đã hoàn thành bài luyện nói!</p>
+                    <div style="margin:var(--space-xl) 0;font-size:2rem;color:var(--accent-blue)">+50 XP</div>
+                    <div style="display:flex;gap:var(--space-md);justify-content:center">
+                        <button class="btn btn-secondary" onclick="location.reload()">🔄 Luyện lại</button>
+                        <a href="m3-l5-quiz.html" class="btn btn-primary btn-lg">Làm Quiz →</a>
+                    </div>
+                </div>
+            `;
+            App.showNotification('🎉 +50 XP! Speaking hoàn thành!', 'success');
+        }
+
+        document.getElementById('record-btn').addEventListener('click', toggleRecording);
+        document.getElementById('next-btn').addEventListener('click', nextScenario);
+        document.getElementById('prev-btn').addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; renderScenario(); } });
+        document.addEventListener('DOMContentLoaded', renderScenario);
+    </script>
+</body>
+
+</html>

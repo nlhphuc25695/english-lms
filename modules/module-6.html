@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Client Negotiation | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, rgba(240, 198, 116, 0.15) 0%, rgba(240, 198, 116, 0.05) 100%);
+            border: 1px solid rgba(240, 198, 116, 0.2);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .module-hero-content {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .module-icon-large {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .module-hero-meta {
+            display: flex;
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+            color: var(--text-muted);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: var(--space-xl);
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .learning-objectives {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .objectives-list {
+            list-style: none;
+            margin-top: var(--space-md);
+        }
+
+        .objectives-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-sm) 0;
+        }
+
+        .objectives-list li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .module-sidebar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        .lesson-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-default);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span>🏠 Dashboard</span></a></li>
+                    </ul>
+                    <div class="nav-section-title">Modules</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="module-1.html" class="nav-link">🎙️ Pronunciation</a></li>
+                        <li class="nav-item"><a href="module-2.html" class="nav-link">📝 Grammar</a></li>
+                        <li class="nav-item"><a href="module-3.html" class="nav-link">💼 Office Comm.</a></li>
+                        <li class="nav-item"><a href="module-4.html" class="nav-link">🎯 Presentations</a></li>
+                        <li class="nav-item"><a href="module-5.html" class="nav-link">🚀 Advanced</a></li>
+                        <li class="nav-item"><a href="module-6.html" class="nav-link active">🤝 Negotiation</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../index.html" class="back-link">← Dashboard</a>
+            <section class="module-hero animate-fade-in">
+                <div class="module-hero-content">
+                    <div class="module-icon-large">🤝</div>
+                    <div>
+                        <span class="badge" style="background:rgba(240,198,116,0.15);color:#F0C674">Tháng 6</span>
+                        <h1>Client Negotiation</h1>
+                        <p class="text-secondary">Đàm phán với Khách hàng</p>
+                        <div class="module-hero-meta"><span>📚 5 bài học</span><span>⏱️ 4 tuần</span><span>⭐ 340
+                                XP</span></div>
+                    </div>
+                </div>
+            </section>
+            <div class="content-grid">
+                <div>
+                    <div class="learning-objectives">
+                        <h3>🎯 Mục tiêu học tập</h3>
+                        <ul class="objectives-list">
+                            <li>Giao tiếp chuyên nghiệp với khách hàng quốc tế</li>
+                            <li>Sử dụng ngôn ngữ đàm phán lịch sự</li>
+                            <li>Phản đối và đề xuất một cách chuyên nghiệp</li>
+                            <li>Chốt thỏa thuận thành công</li>
+                        </ul>
+                    </div>
+                    <h3 class="mb-lg">Danh sách bài học</h3>
+                    <div id="lesson-list">
+                        <a href="../lessons/m6-l1-relationship.html" class="lesson-item"
+                            style="text-decoration:none;color:inherit;cursor:pointer">
+                            <div class="lesson-status"></div>
+                            <div style="flex:1">
+                                <div>1. Client Relationship Language</div>
+                                <div style="font-size:0.8rem;color:var(--text-muted)">📖 Reading • 25 min • 70 XP</div>
+                            </div>
+                        </a>
+                        <a href="../lessons/m6-l2-vocab.html" class="lesson-item"
+                            style="text-decoration:none;color:inherit;cursor:pointer">
+                            <div class="lesson-status"></div>
+                            <div style="flex:1">
+                                <div>2. Negotiation Vocabulary</div>
+                                <div style="font-size:0.8rem;color:var(--text-muted)">🎴 Flashcards • 15 min • 50 XP
+                                </div>
+                            </div>
+                        </a>
+                        <a href="../lessons/m6-l3-disagreement.html" class="lesson-item"
+                            style="text-decoration:none;color:inherit;cursor:pointer">
+                            <div class="lesson-status"></div>
+                            <div style="flex:1">
+                                <div>3. Polite Disagreement & Counter-offers</div>
+                                <div style="font-size:0.8rem;color:var(--text-muted)">📖 Reading • 20 min • 60 XP</div>
+                            </div>
+                        </a>
+                        <a href="../lessons/m6-l4-closing.html" class="lesson-item"
+                            style="text-decoration:none;color:inherit;cursor:pointer">
+                            <div class="lesson-status"></div>
+                            <div style="flex:1">
+                                <div>4. Closing Deals</div>
+                                <div style="font-size:0.8rem;color:var(--text-muted)">📖 Reading • 20 min • 60 XP</div>
+                            </div>
+                        </a>
+                        <a href="../lessons/m6-l5-roleplay.html" class="lesson-item"
+                            style="text-decoration:none;color:inherit;cursor:pointer">
+                            <div class="lesson-status"></div>
+                            <div style="flex:1">
+                                <div>5. Client Meeting Role-play</div>
+                                <div style="font-size:0.8rem;color:var(--text-muted)">🗣️ Speaking • 30 min • 100 XP
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <aside>
+                    <div class="module-sidebar">
+                        <h4>📊 Tiến độ Module</h4>
+                        <div class="progress-bar progress-bar-lg mb-md">
+                            <div class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <p class="text-center text-muted">0% hoàn thành</p>
+                    </div>
+                    <div class="module-sidebar" style="margin-top:1rem;text-align:center">
+                        <div style="font-size:3rem">🏆</div>
+                        <h4>Module cuối cùng!</h4>
+                        <p style="color:var(--text-muted);font-size:0.875rem">Hoàn thành module này để đạt trình độ B1+
+                            Professional</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

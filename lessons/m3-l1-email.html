@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Professional Email Writing | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-green);
+            margin-bottom: var(--space-md);
+        }
+
+        .email-example {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            font-family: monospace;
+            font-size: 0.9375rem;
+            margin: var(--space-lg) 0;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .email-line {
+            margin: var(--space-sm) 0;
+        }
+
+        .email-line strong {
+            color: var(--accent-blue);
+        }
+
+        .phrase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-md) 0;
+        }
+
+        .phrase-table th,
+        .phrase-table td {
+            padding: var(--space-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        .phrase-table th {
+            background: var(--bg-secondary);
+            color: var(--accent-green);
+        }
+
+        .dos-donts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+        }
+
+        .do-box {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid rgba(63, 185, 80, 0.3);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+
+        .dont-box {
+            background: rgba(247, 129, 102, 0.1);
+            border: 1px solid rgba(247, 129, 102, 0.3);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+
+        .do-box h4 {
+            color: var(--accent-green);
+        }
+
+        .dont-box h4 {
+            color: var(--accent-orange);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        @media (max-width: 600px) {
+            .dos-donts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 3</div>
+                    <ul class="nav-menu">
+                        <li><a href="m3-l1-email.html" class="nav-link active">1. Email Writing</a></li>
+                        <li><a href="m3-l2-email-templates.html" class="nav-link">2. Email Templates</a></li>
+                        <li><a href="m3-l3-meetings.html" class="nav-link">3. Meeting Participation</a></li>
+                        <li><a href="m3-l4-speaking.html" class="nav-link">4. Agreeing/Disagreeing</a></li>
+                        <li><a href="m3-l5-quiz.html" class="nav-link">5. Office Quiz</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-3.html" class="back-link">← Module 3: Office Communication</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-green">📖 Reading</span>
+                        <span class="badge badge-blue">25 min</span>
+                        <span class="badge badge-purple">70 XP</span>
+                    </div>
+                    <h1>Professional Email Writing</h1>
+                    <p class="text-secondary">Viết Email Chuyên nghiệp</p>
+                    <p>Học cách viết email business rõ ràng, lịch sự và hiệu quả trong môi trường marketing.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>📧 Cấu trúc Email Chuyên nghiệp</h3>
+                    <div class="email-example">
+                        <div class="email-line"><strong>Subject:</strong> Q4 Marketing Campaign - Budget Approval Needed
+                        </div>
+                        <br>
+                        <div class="email-line">Hi Sarah,</div>
+                        <br>
+                        <div class="email-line">I hope this email finds you well.</div>
+                        <br>
+                        <div class="email-line">I'm writing to follow up on the Q4 marketing campaign budget we
+                            discussed last week. The team has finalized the proposal, and we're ready to move forward
+                            once we have your approval.</div>
+                        <br>
+                        <div class="email-line">Key highlights:</div>
+                        <div class="email-line">• Total budget: $50,000</div>
+                        <div class="email-line">• Channels: Facebook, Google Ads, LinkedIn</div>
+                        <div class="email-line">• Timeline: October 1 - December 31</div>
+                        <br>
+                        <div class="email-line">Could you please review and let me know if you have any questions? I'd
+                            appreciate your feedback by Friday.</div>
+                        <br>
+                        <div class="email-line">Best regards,</div>
+                        <div class="email-line">Phuc</div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>✍️ Các phần quan trọng của Email</h3>
+                    <table class="phrase-table">
+                        <tr>
+                            <th>Phần</th>
+                            <th>Mục đích</th>
+                            <th>Ví dụ</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Subject Line</strong></td>
+                            <td>Nêu rõ nội dung chính</td>
+                            <td>"Q4 Campaign - Action Required"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Greeting</strong></td>
+                            <td>Chào hỏi phù hợp</td>
+                            <td>"Hi [Name]," / "Dear [Name],"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Opening</strong></td>
+                            <td>Giới thiệu hoặc context</td>
+                            <td>"I hope you're having a great week."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Purpose</strong></td>
+                            <td>Nêu mục đích email</td>
+                            <td>"I'm writing to discuss..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Details</strong></td>
+                            <td>Chi tiết cần thiết</td>
+                            <td>Bullet points, data, files</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Call to Action</strong></td>
+                            <td>Yêu cầu cụ thể</td>
+                            <td>"Could you please confirm by Friday?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Closing</strong></td>
+                            <td>Kết thúc lịch sự</td>
+                            <td>"Best regards," / "Thank you,"</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section class="content-section">
+                    <h3>🎯 Phrases hữu ích theo mục đích</h3>
+                    <table class="phrase-table">
+                        <tr>
+                            <th>Mục đích</th>
+                            <th>Phrases</th>
+                        </tr>
+                        <tr>
+                            <td>Yêu cầu thông tin</td>
+                            <td>"Could you please provide..." / "I was wondering if you could..."</td>
+                        </tr>
+                        <tr>
+                            <td>Follow up</td>
+                            <td>"I'm following up on..." / "Just a quick reminder about..."</td>
+                        </tr>
+                        <tr>
+                            <td>Đính kèm file</td>
+                            <td>"Please find attached..." / "I've attached the report for your review."</td>
+                        </tr>
+                        <tr>
+                            <td>Xin lỗi</td>
+                            <td>"I apologize for the delay." / "Sorry for any inconvenience."</td>
+                        </tr>
+                        <tr>
+                            <td>Cảm ơn</td>
+                            <td>"Thank you for your time." / "I appreciate your quick response."</td>
+                        </tr>
+                        <tr>
+                            <td>Deadline</td>
+                            <td>"I'd appreciate it if you could respond by..." / "The deadline is [date]."</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section class="content-section">
+                    <h3>✓ Dos and Don'ts</h3>
+                    <div class="dos-donts">
+                        <div class="do-box">
+                            <h4>✓ Nên làm</h4>
+                            <ul style="list-style:disc;margin-left:var(--space-lg);color:var(--text-secondary)">
+                                <li>Subject line rõ ràng</li>
+                                <li>Đi thẳng vào vấn đề</li>
+                                <li>Dùng bullet points</li>
+                                <li>Proofread trước khi gửi</li>
+                                <li>Có call-to-action cụ thể</li>
+                            </ul>
+                        </div>
+                        <div class="dont-box">
+                            <h4>✗ Không nên</h4>
+                            <ul style="list-style:disc;margin-left:var(--space-lg);color:var(--text-secondary)">
+                                <li>Email quá dài</li>
+                                <li>Dùng ngôn ngữ informal quá</li>
+                                <li>Quên đính kèm file</li>
+                                <li>Reply All không cần thiết</li>
+                                <li>Dùng ALL CAPS (= hét)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="lesson-nav">
+                    <div></div>
+                    <button class="btn btn-success btn-lg" id="complete-lesson">✓ Hoàn thành bài học</button>
+                    <a href="m3-l2-email-templates.html" class="btn btn-primary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm3-l1';
+        document.addEventListener('DOMContentLoaded', () => {
+            if (Progress.isLessonCompleted(LESSON_ID)) {
+                const btn = document.getElementById('complete-lesson');
+                btn.textContent = '✓ Đã hoàn thành'; btn.disabled = true;
+                btn.classList.remove('btn-success'); btn.classList.add('btn-secondary');
+            }
+            document.getElementById('complete-lesson').addEventListener('click', function () {
+                Progress.completeLesson(LESSON_ID);
+                this.textContent = '✓ Đã hoàn thành'; this.disabled = true;
+                this.classList.remove('btn-success'); this.classList.add('btn-secondary');
+                App.showNotification('🎉 +70 XP! Bài học hoàn thành!', 'success');
+            });
+        });
+    </script>
+</body>
+
+</html>

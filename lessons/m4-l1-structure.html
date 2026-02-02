@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Presentation Structure | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-orange);
+            margin-bottom: var(--space-md);
+        }
+
+        .structure-box {
+            background: linear-gradient(135deg, rgba(210, 153, 34, 0.1) 0%, rgba(210, 153, 34, 0.05) 100%);
+            border: 1px solid rgba(210, 153, 34, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .example-box {
+            background: var(--bg-elevated);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .phrase-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+        }
+
+        .phrase-en {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .phrase-vi {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--accent-orange);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: var(--space-sm);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 4</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m4-l1-structure.html" class="nav-link active">1. Structure</a>
+                        </li>
+                        <li class="nav-item"><a href="m4-l2-openings.html" class="nav-link">2. Openings</a></li>
+                        <li class="nav-item"><a href="m4-l3-phrases.html" class="nav-link">3. Phrases</a></li>
+                        <li class="nav-item"><a href="m4-l4-data-viz.html" class="nav-link">4. Data Viz</a></li>
+                        <li class="nav-item"><a href="m4-l5-speaking.html" class="nav-link">5. Speaking</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-4.html" class="back-link">← Module 4: Presentation Skills</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-orange">📖 Reading</span>
+                        <span class="badge badge-blue">25 min</span>
+                        <span class="badge badge-green">70 XP</span>
+                    </div>
+                    <h1>Presentation Structure</h1>
+                    <p class="text-secondary">Cấu trúc Thuyết trình</p>
+                    <p>Học cách xây dựng bài thuyết trình logic, rõ ràng và chuyên nghiệp.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>🎯 Tại sao Cấu trúc Quan Trọng?</h3>
+                    <p>Một bài thuyết trình có cấu trúc tốt sẽ:</p>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li>Giúp khán giả theo dõi dễ dàng</li>
+                        <li>Thể hiện sự chuyên nghiệp</li>
+                        <li>Tăng khả năng thuyết phục</li>
+                        <li>Giúp bạn tự tin khi trình bày</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h3>📐 Cấu trúc Chuẩn: Introduction - Body - Conclusion</h3>
+
+                    <div class="structure-box">
+                        <h4><span class="step-number">1</span> Introduction (10-15%)</h4>
+                        <p style="margin-left:44px;color:var(--text-secondary)">Hook → Introduce yourself → Overview →
+                            Agenda</p>
+                    </div>
+
+                    <div class="example-box">
+                        <p class="phrase-en">"Good morning everyone. I'm [Name] from the Marketing team. Today, I'll be
+                            presenting our Q4 campaign results. We'll cover three main points: performance metrics, key
+                            learnings, and recommendations for Q1."</p>
+                        <p class="phrase-vi">Chào buổi sáng mọi người. Tôi là [Tên] từ đội Marketing. Hôm nay, tôi sẽ
+                            trình bày kết quả chiến dịch Q4. Chúng ta sẽ đi qua 3 điểm chính: chỉ số hiệu quả, bài học
+                            rút ra, và đề xuất cho Q1.</p>
+                    </div>
+
+                    <div class="structure-box">
+                        <h4><span class="step-number">2</span> Body (70-80%)</h4>
+                        <p style="margin-left:44px;color:var(--text-secondary)">Point 1 + Evidence → Point 2 + Evidence
+                            → Point 3 + Evidence</p>
+                    </div>
+
+                    <div class="phrase-grid">
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Let's start with..."</div>
+                            <div class="phrase-vi">Hãy bắt đầu với...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Moving on to the second point..."</div>
+                            <div class="phrase-vi">Chuyển sang điểm thứ hai...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"This brings us to..."</div>
+                            <div class="phrase-vi">Điều này dẫn chúng ta đến...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"As you can see from this chart..."</div>
+                            <div class="phrase-vi">Như các bạn thấy từ biểu đồ này...</div>
+                        </div>
+                    </div>
+
+                    <div class="structure-box">
+                        <h4><span class="step-number">3</span> Conclusion (10-15%)</h4>
+                        <p style="margin-left:44px;color:var(--text-secondary)">Summary → Call to Action → Q&A
+                            invitation</p>
+                    </div>
+
+                    <div class="example-box">
+                        <p class="phrase-en">"To summarize, we've seen strong performance in digital channels, learned
+                            the importance of audience targeting, and I recommend we increase our social media budget by
+                            20% for Q1. Are there any questions?"</p>
+                        <p class="phrase-vi">Tóm lại, chúng ta đã thấy hiệu quả tốt ở kênh digital, học được tầm quan
+                            trọng của việc nhắm target, và tôi đề xuất tăng ngân sách social media 20% cho Q1. Có câu
+                            hỏi nào không?</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>💡 Signposting - Dẫn dắt Khán Giả</h3>
+                    <p>Signposting là việc dùng các cụm từ để báo hiệu cho khán giả biết bạn đang ở đâu trong bài thuyết
+                        trình:</p>
+
+                    <div class="phrase-grid">
+                        <div class="phrase-card">
+                            <div class="phrase-en">"First of all..."</div>
+                            <div class="phrase-vi">Đầu tiên...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Now let's look at..."</div>
+                            <div class="phrase-vi">Bây giờ hãy xem...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"I'd like to draw your attention to..."</div>
+                            <div class="phrase-vi">Tôi muốn các bạn chú ý đến...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Finally..."</div>
+                            <div class="phrase-vi">Cuối cùng...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"In conclusion..."</div>
+                            <div class="phrase-vi">Để kết luận...</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"To wrap up..."</div>
+                            <div class="phrase-vi">Để kết thúc...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="lesson-nav">
+                    <a href="../modules/module-4.html" class="btn btn-secondary">← Quay lại Module</a>
+                    <button class="btn btn-primary btn-lg" id="complete-btn">Hoàn thành bài học ✓</button>
+                    <a href="m4-l2-openings.html" class="btn btn-secondary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm4-l1';
+        document.getElementById('complete-btn').addEventListener('click', function () {
+            Progress.completeLesson(LESSON_ID);
+            this.textContent = '✓ Đã hoàn thành';
+            this.disabled = true;
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-secondary');
+            App.showNotification('🎉 +70 XP! Bạn đã hoàn thành bài học!', 'success');
+        });
+        if (Progress.isLessonCompleted(LESSON_ID)) {
+            const btn = document.getElementById('complete-btn');
+            btn.textContent = '✓ Đã hoàn thành';
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        }
+    </script>
+</body>
+
+</html>

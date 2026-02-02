@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Meeting Participation | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-green);
+            margin-bottom: var(--space-md);
+        }
+
+        .phrase-category {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-md) 0;
+        }
+
+        .phrase-category h4 {
+            color: var(--accent-blue);
+            margin-bottom: var(--space-sm);
+        }
+
+        .phrase-list {
+            list-style: none;
+        }
+
+        .phrase-list li {
+            padding: var(--space-sm) 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .phrase-list li:last-child {
+            border: none;
+        }
+
+        .phrase-list li strong {
+            color: var(--text-primary);
+        }
+
+        .scenario-box {
+            background: linear-gradient(135deg, rgba(163, 113, 247, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(163, 113, 247, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 3</div>
+                    <ul class="nav-menu">
+                        <li><a href="m3-l1-email.html" class="nav-link">1. Email Writing</a></li>
+                        <li><a href="m3-l2-email-templates.html" class="nav-link">2. Email Templates</a></li>
+                        <li><a href="m3-l3-meetings.html" class="nav-link active">3. Meeting Participation</a></li>
+                        <li><a href="m3-l4-speaking.html" class="nav-link">4. Agreeing/Disagreeing</a></li>
+                        <li><a href="m3-l5-quiz.html" class="nav-link">5. Office Quiz</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-3.html" class="back-link">← Module 3: Office Communication</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-green">📖 Reading</span>
+                        <span class="badge badge-blue">20 min</span>
+                        <span class="badge badge-purple">60 XP</span>
+                    </div>
+                    <h1>Meeting Participation</h1>
+                    <p class="text-secondary">Tham gia Meeting</p>
+                    <p>Học cách phát biểu, đặt câu hỏi và đóng góp ý kiến hiệu quả trong meeting tiếng Anh.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>🎯 Kỹ năng cần có trong Meeting</h3>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li>Nêu ý kiến rõ ràng và logic</li>
+                        <li>Đặt câu hỏi để làm rõ thông tin</li>
+                        <li>Đồng ý / Không đồng ý một cách lịch sự</li>
+                        <li>Tóm tắt và xác nhận nội dung</li>
+                        <li>Điều phối và chuyển chủ đề</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h3>💬 Phrases theo giai đoạn Meeting</h3>
+
+                    <div class="phrase-category">
+                        <h4>🚀 Bắt đầu Meeting</h4>
+                        <ul class="phrase-list">
+                            <li><strong>"Let's get started."</strong> - Bắt đầu nào.</li>
+                            <li><strong>"Thanks everyone for joining."</strong> - Cảm ơn mọi người đã tham gia.</li>
+                            <li><strong>"The purpose of today's meeting is..."</strong> - Mục đích meeting hôm nay là...
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="phrase-category">
+                        <h4>🙋 Nêu ý kiến</h4>
+                        <ul class="phrase-list">
+                            <li><strong>"I think we should..."</strong> - Tôi nghĩ chúng ta nên...</li>
+                            <li><strong>"In my opinion,..."</strong> - Theo ý kiến của tôi,...</li>
+                            <li><strong>"From my experience,..."</strong> - Theo kinh nghiệm của tôi,...</li>
+                            <li><strong>"I'd like to suggest..."</strong> - Tôi muốn đề xuất...</li>
+                        </ul>
+                    </div>
+
+                    <div class="phrase-category">
+                        <h4>❓ Đặt câu hỏi</h4>
+                        <ul class="phrase-list">
+                            <li><strong>"Could you elaborate on that?"</strong> - Bạn có thể giải thích thêm không?</li>
+                            <li><strong>"What do you mean by...?"</strong> - Ý bạn là gì khi nói...?</li>
+                            <li><strong>"Can you give an example?"</strong> - Bạn có thể cho ví dụ không?</li>
+                            <li><strong>"Sorry, I didn't quite catch that."</strong> - Xin lỗi, tôi chưa nghe rõ.</li>
+                        </ul>
+                    </div>
+
+                    <div class="phrase-category">
+                        <h4>🔄 Chuyển chủ đề</h4>
+                        <ul class="phrase-list">
+                            <li><strong>"Moving on to the next item..."</strong> - Chuyển sang mục tiếp theo...</li>
+                            <li><strong>"Let's discuss the budget now."</strong> - Bây giờ hãy thảo luận về ngân sách.
+                            </li>
+                            <li><strong>"Before we move on,..."</strong> - Trước khi chuyển sang,...</li>
+                        </ul>
+                    </div>
+
+                    <div class="phrase-category">
+                        <h4>✅ Kết thúc Meeting</h4>
+                        <ul class="phrase-list">
+                            <li><strong>"To summarize,..."</strong> - Tóm lại,...</li>
+                            <li><strong>"Let's recap the action items."</strong> - Hãy tổng hợp các việc cần làm.</li>
+                            <li><strong>"Does anyone have any questions?"</strong> - Ai có câu hỏi gì không?</li>
+                            <li><strong>"Thank you all for your time."</strong> - Cảm ơn mọi người đã dành thời gian.
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="scenario-box">
+                    <h4 style="color:var(--accent-purple);margin-bottom:var(--space-md)">📋 Ví dụ: Marketing Team Weekly
+                        Sync</h4>
+                    <p style="color:var(--text-secondary);line-height:1.8">
+                        <strong>Lead:</strong> "Alright, let's get started. Thanks for joining. Today we'll review last
+                        week's campaign performance and discuss next steps."<br><br>
+                        <strong>Member A:</strong> "In my opinion, the Facebook ads performed well, but I think we
+                        should increase the budget for Instagram."<br><br>
+                        <strong>Member B:</strong> "I agree with that. Could you share the specific numbers?"<br><br>
+                        <strong>Lead:</strong> "Good point. Moving on to the next item - any blockers or concerns?"
+                    </p>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Mẹo:</strong>
+                    <p style="margin-top:var(--space-sm)">Ghi chú nhanh trong meeting và gửi email tóm tắt sau đó. Điều
+                        này thể hiện sự chuyên nghiệp và giúp mọi người nhớ những gì đã thảo luận.</p>
+                </div>
+
+                <div class="lesson-nav">
+                    <a href="m3-l2-email-templates.html" class="btn btn-secondary">← Bài trước</a>
+                    <button class="btn btn-success btn-lg" id="complete-lesson">✓ Hoàn thành bài học</button>
+                    <a href="m3-l4-speaking.html" class="btn btn-primary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm3-l3';
+        document.addEventListener('DOMContentLoaded', () => {
+            if (Progress.isLessonCompleted(LESSON_ID)) {
+                const btn = document.getElementById('complete-lesson');
+                btn.textContent = '✓ Đã hoàn thành'; btn.disabled = true;
+                btn.classList.remove('btn-success'); btn.classList.add('btn-secondary');
+            }
+            document.getElementById('complete-lesson').addEventListener('click', function () {
+                Progress.completeLesson(LESSON_ID);
+                this.textContent = '✓ Đã hoàn thành'; this.disabled = true;
+                this.classList.remove('btn-success'); this.classList.add('btn-secondary');
+                App.showNotification('🎉 +60 XP! Bài học hoàn thành!', 'success');
+            });
+        });
+    </script>
+</body>
+
+</html>

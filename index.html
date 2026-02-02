@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English LMS - Business English for Marketing Professionals</title>
+    <meta name="description"
+        content="Học tiếng Anh chuyên nghiệp cho Marketing trong 6 tháng. Giao tiếp công sở, thuyết trình, đàm phán với khách hàng.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* Dashboard specific styles */
+        .dashboard-welcome {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(163, 113, 247, 0.1) 100%);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .welcome-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .welcome-text h1 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .daily-tip {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-blue);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-top: var(--space-lg);
+        }
+
+        .continue-learning {
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .continue-learning {
+                text-align: center;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .quick-stats {
+            margin-bottom: var(--space-2xl);
+        }
+
+        /* Sidebar content */
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .nav-section {
+            flex: 1;
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            z-index: 200;
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-blue);
+            border: none;
+            border-radius: var(--radius-full);
+            color: var(--bg-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Notification styles */
+        .notification {
+            position: fixed;
+            bottom: var(--space-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .notification-success {
+            border-color: var(--accent-green);
+        }
+
+        .notification button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .fade-out {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Achievement mini display */
+        .achievement-mini {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-top: var(--space-md);
+        }
+
+        .achievement-mini-item {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .achievement-mini-item.locked {
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link active">
+                                <span class="nav-link-icon">🏠</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-section-title">Tools</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="practice-lab.html" class="nav-link">
+                                <span class="nav-link-icon">📝</span>
+                                <span>Practice Lab</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="essay-writing.html" class="nav-link">
+                                <span class="nav-link-icon">✍️</span>
+                                <span>Essay Writing</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-section-title">Modules</div>
+                    <ul class="nav-menu" id="nav-modules">
+                        <li class="nav-item">
+                            <a href="modules/module-1.html" class="nav-link">
+                                <span class="nav-link-icon">🎙️</span>
+                                <span>Pronunciation</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="modules/module-2.html" class="nav-link">
+                                <span class="nav-link-icon">📝</span>
+                                <span>Grammar</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="modules/module-3.html" class="nav-link">
+                                <span class="nav-link-icon">💼</span>
+                                <span>Office Comm.</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="modules/module-4.html" class="nav-link">
+                                <span class="nav-link-icon">🎯</span>
+                                <span>Presentations</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="modules/module-5.html" class="nav-link">
+                                <span class="nav-link-icon">🚀</span>
+                                <span>Advanced</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="modules/module-6.html" class="nav-link">
+                                <span class="nav-link-icon">🤝</span>
+                                <span>Negotiation</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-divider"></div>
+
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" onclick="Progress.reset(); location.reload();">
+                                <span class="nav-link-icon">🔄</span>
+                                <span>Reset Progress</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- User Profile -->
+                <div class="user-profile">
+                    <div class="user-avatar">P</div>
+                    <div class="user-info">
+                        <div class="user-name">Phúc Nguyễn</div>
+                        <div class="user-level">A2+ Business → B1+</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="dashboard-welcome animate-fade-in">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h1>Chào mừng trở lại! 👋</h1>
+                        <p class="text-secondary">Tiếp tục hành trình chinh phục Business English của bạn.</p>
+
+                        <div class="daily-tip">
+                            <strong>💡 Tip hôm nay:</strong>
+                            <span id="daily-tip">Mỗi ngày hãy viết ít nhất 1 email bằng tiếng Anh!</span>
+                        </div>
+                    </div>
+                    <div class="continue-learning">
+                        <div class="streak-display">
+                            <span class="streak-fire">🔥</span>
+                            <div>
+                                <div class="streak-number" id="stat-streak">0</div>
+                                <div class="text-muted">ngày liên tục</div>
+                            </div>
+                        </div>
+                        <a href="modules/module-1.html" class="btn btn-primary btn-lg mt-lg">
+                            Tiếp tục học →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="quick-stats">
+                <div class="stats-grid stagger">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">⭐</div>
+                        <div>
+                            <div class="stat-value" id="stat-xp">0</div>
+                            <div class="stat-label">Tổng XP</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">📚</div>
+                        <div>
+                            <div class="stat-value" id="stat-lessons">0</div>
+                            <div class="stat-label">Bài học hoàn thành</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">📊</div>
+                        <div>
+                            <div class="stat-value" id="stat-progress">0%</div>
+                            <div class="stat-label">Tiến độ tổng</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">🏆</div>
+                        <div>
+                            <div class="stat-value" id="stat-achievements">0</div>
+                            <div class="stat-label">Thành tựu</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Overall Progress -->
+            <section class="overall-progress mb-xl">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-md">
+                        <h3>Tiến độ tổng quan</h3>
+                        <span class="badge badge-blue">6 tháng</span>
+                    </div>
+                    <div class="progress-bar progress-bar-lg">
+                        <div class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between mt-sm text-muted">
+                        <span>A2+ Business</span>
+                        <span id="overall-percent">0%</span>
+                        <span>B1+ Professional</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modules Grid -->
+            <section class="modules-section">
+                <div class="section-header">
+                    <h2>Các Module Học Tập</h2>
+                    <span class="text-muted">6 modules • 30 bài học</span>
+                </div>
+
+                <div class="modules-grid stagger" id="modules-grid">
+                    <!-- Modules will be rendered by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Achievements Preview -->
+            <section class="achievements-section mt-2xl">
+                <div class="section-header">
+                    <h2>Thành tựu</h2>
+                    <a href="#" class="btn btn-sm btn-secondary">Xem tất cả</a>
+                </div>
+
+                <div class="card">
+                    <div class="achievement-mini" id="achievements-mini">
+                        <!-- Will be rendered by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="menu-toggle">☰</button>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Additional dashboard-specific code
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update achievements count
+            const progress = Progress.get();
+            document.getElementById('stat-achievements').textContent = progress.achievements.length;
+
+            // Update overall progress display
+            const overallProgress = Progress.getOverallProgress();
+            document.getElementById('overall-percent').textContent = overallProgress + '%';
+
+            // Render mini achievements
+            const achievementsMini = document.getElementById('achievements-mini');
+            if (achievementsMini) {
+                achievementsMini.innerHTML = achievements.slice(0, 8).map(ach => {
+                    const isUnlocked = progress.achievements.includes(ach.id);
+                    return `
+                        <div class="achievement-mini-item ${isUnlocked ? '' : 'locked'}" title="${ach.title}">
+                            ${ach.icon}
+                        </div>
+                    `;
+                }).join('');
+            }
+        });
+    </script>
+</body>
+
+</html>

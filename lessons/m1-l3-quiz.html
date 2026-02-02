@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Pronunciation Quiz | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            text-align: center;
+        }
+
+        .quiz-section {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .quiz-question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xl);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-default);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            border-color: var(--accent-blue);
+            background: var(--bg-elevated);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--accent-green);
+            background: rgba(63, 185, 80, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--accent-orange);
+            background: rgba(247, 129, 102, 0.1);
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+        }
+
+        .quiz-option-marker {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            border: 2px solid var(--border-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .quiz-feedback {
+            margin-top: var(--space-lg);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+        }
+
+        .quiz-feedback.correct {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid var(--accent-green);
+        }
+
+        .quiz-feedback.incorrect {
+            background: rgba(247, 129, 102, 0.1);
+            border: 1px solid var(--accent-orange);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--space-xl);
+        }
+
+        .quiz-results {
+            text-align: center;
+            padding: var(--space-3xl);
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: var(--space-lg) 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span><span>Dashboard</span></a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 1</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m1-l1-ed-endings.html" class="nav-link"><span>1. -ed
+                                    Endings</span></a></li>
+                        <li class="nav-item"><a href="m1-l2-vocabulary.html" class="nav-link"><span>2.
+                                    Vocabulary</span></a></li>
+                        <li class="nav-item"><a href="m1-l3-quiz.html" class="nav-link active"><span>3. Quiz</span></a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-1.html" class="back-link">← Module 1</a>
+            <header class="lesson-header animate-fade-in">
+                <span class="badge badge-blue">📝 Quiz</span>
+                <span class="badge badge-green">40 XP</span>
+                <h1>Pronunciation Practice Quiz</h1>
+                <p class="text-secondary">Kiểm tra kiến thức về phát âm đuôi -ed</p>
+            </header>
+            <section class="quiz-section">
+                <div id="quiz-container"></div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm1-l3';
+        const questions = [
+            { q: "Từ 'launched' được phát âm với đuôi:", options: ["/ɪd/", "/t/", "/d/"], correct: 1, explain: "'Launched' kết thúc bằng /tʃ/ (vô thanh) → đuôi -ed = /t/" },
+            { q: "Từ 'targeted' được phát âm với đuôi:", options: ["/ɪd/", "/t/", "/d/"], correct: 0, explain: "'Targeted' kết thúc bằng /t/ → đuôi -ed = /ɪd/" },
+            { q: "Từ 'improved' được phát âm với đuôi:", options: ["/ɪd/", "/t/", "/d/"], correct: 2, explain: "'Improved' kết thúc bằng /v/ (hữu thanh) → đuôi -ed = /d/" },
+            { q: "Từ 'increased' được phát âm với đuôi:", options: ["/ɪd/", "/t/", "/d/"], correct: 1, explain: "'Increased' kết thúc bằng /s/ (vô thanh) → đuôi -ed = /t/" },
+            { q: "Từ 'engaged' được phát âm với đuôi:", options: ["/ɪd/", "/t/", "/d/"], correct: 2, explain: "'Engaged' kết thúc bằng /dʒ/ (hữu thanh) → đuôi -ed = /d/" }
+        ];
+        let current = 0, score = 0, answered = false;
+
+        function render() {
+            const q = questions[current];
+            document.getElementById('quiz-container').innerHTML = `
+                <div style="margin-bottom:1rem;display:flex;justify-content:space-between;color:var(--text-muted)">
+                    <span>Câu ${current + 1}/${questions.length}</span>
+                    <span>Điểm: ${score}</span>
+                </div>
+                <div class="progress-bar mb-lg"><div class="progress-bar-fill" style="width:${((current + 1) / questions.length) * 100}%"></div></div>
+                <div class="quiz-question">
+                    <div class="quiz-question-text">${q.q}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, i) => `<div class="quiz-option" data-idx="${i}"><span class="quiz-option-marker">${String.fromCharCode(65 + i)}</span><span>${opt}</span></div>`).join('')}
+                    </div>
+                    <div id="feedback" style="display:none" class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-actions"><button id="next-btn" class="btn btn-primary btn-lg" style="display:none">${current === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp →'}</button></div>
+            `;
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.addEventListener('click', () => check(parseInt(opt.dataset.idx))));
+            document.getElementById('next-btn').addEventListener('click', next);
+        }
+
+        function check(idx) {
+            if (answered) return;
+            answered = true;
+            const q = questions[current];
+            const isCorrect = idx === q.correct;
+            if (isCorrect) score++;
+            document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === q.correct) opt.classList.add('correct');
+                else if (i === idx && !isCorrect) opt.classList.add('incorrect');
+            });
+            const fb = document.getElementById('feedback');
+            fb.style.display = 'block';
+            fb.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+            fb.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng'}</strong><p style="margin-top:0.5rem">${q.explain}</p>`;
+            document.getElementById('next-btn').style.display = 'inline-flex';
+        }
+
+        function next() {
+            if (current < questions.length - 1) { current++; answered = false; render(); }
+            else showResults();
+        }
+
+        function showResults() {
+            const pct = Math.round((score / questions.length) * 100);
+            const passed = pct >= 70;
+            if (passed) Progress.completeLesson(LESSON_ID, pct);
+            Progress.saveQuizScore(LESSON_ID, score, questions.length);
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="quiz-results">
+                    <div style="font-size:4rem">${passed ? '🎉' : '📚'}</div>
+                    <h2>${passed ? 'Xuất sắc!' : 'Cần ôn lại'}</h2>
+                    <div class="results-score" style="color:${passed ? 'var(--accent-green)' : 'var(--accent-orange)'}">${score}/${questions.length}</div>
+                    <p style="font-size:1.5rem;color:var(--text-secondary)">${pct}%</p>
+                    <p style="margin-top:1rem">${passed ? 'Bạn đã nắm vững kiến thức!' : 'Hãy ôn lại và thử lại quiz.'}</p>
+                    <div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem">
+                        <button class="btn btn-secondary" onclick="location.reload()">Làm lại</button>
+                        <a href="../modules/module-1.html" class="btn btn-primary">Quay lại Module</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+
+</html>

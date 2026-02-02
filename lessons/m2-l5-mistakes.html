@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 5: Common Grammar Mistakes | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-purple);
+            margin-bottom: var(--space-md);
+        }
+
+        .mistake-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .mistake-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .mistake-number {
+            background: var(--accent-orange);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+
+        .wrong-box {
+            background: rgba(247, 129, 102, 0.1);
+            border: 1px solid rgba(247, 129, 102, 0.3);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+        }
+
+        .right-box {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid rgba(63, 185, 80, 0.3);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+        }
+
+        .wrong-box::before {
+            content: "❌ Sai:";
+            display: block;
+            color: var(--accent-orange);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .right-box::before {
+            content: "✓ Đúng:";
+            display: block;
+            color: var(--accent-green);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .explanation {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--border-muted);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        @media (max-width: 600px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 2</div>
+                    <ul class="nav-menu">
+                        <li><a href="m2-l1-articles.html" class="nav-link">1. Articles</a></li>
+                        <li><a href="m2-l2-articles-quiz.html" class="nav-link">2. Articles Quiz</a></li>
+                        <li><a href="m2-l3-prepositions.html" class="nav-link">3. Prepositions</a></li>
+                        <li><a href="m2-l4-collocations.html" class="nav-link">4. Collocations</a></li>
+                        <li><a href="m2-l5-mistakes.html" class="nav-link active">5. Common Mistakes</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-2.html" class="back-link">← Module 2: Grammar</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-purple">📖 Reading</span>
+                        <span class="badge badge-blue">20 min</span>
+                        <span class="badge badge-green">60 XP</span>
+                    </div>
+                    <h1>Common Grammar Mistakes</h1>
+                    <p class="text-secondary">Lỗi Ngữ pháp Thường gặp</p>
+                    <p>Nhận biết và sửa 10 lỗi ngữ pháp mà người Việt hay mắc phải trong business English.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>📌 Tại sao nên học từ lỗi?</h3>
+                    <p>Những lỗi này rất phổ biến vì chúng do thói quen từ tiếng Việt hoặc hiểu sai ngữ pháp. Học cách
+                        sửa sẽ giúp email và giao tiếp của bạn chuyên nghiệp hơn.</p>
+                </section>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">1</span><span>Subject-Verb Agreement</span>
+                    </div>
+                    <div class="comparison">
+                        <div class="wrong-box">"The team have finished the project."</div>
+                        <div class="right-box">"The team <strong>has</strong> finished the project."</div>
+                    </div>
+                    <div class="explanation">💡 Trong American English, "team/company/management" được coi là số ít →
+                        dùng "has/is/was".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">2</span><span>Present Perfect vs Past
+                            Simple</span></div>
+                    <div class="comparison">
+                        <div class="wrong-box">"I have sent the email yesterday."</div>
+                        <div class="right-box">"I <strong>sent</strong> the email yesterday."</div>
+                    </div>
+                    <div class="explanation">💡 Khi có thời gian cụ thể (yesterday, last week, in 2023) → dùng Past
+                        Simple, không dùng Present Perfect.</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">3</span><span>Discuss + object (không có
+                            "about")</span></div>
+                    <div class="comparison">
+                        <div class="wrong-box">"Let's discuss about the budget."</div>
+                        <div class="right-box">"Let's <strong>discuss</strong> the budget."</div>
+                    </div>
+                    <div class="explanation">💡 "Discuss" là động từ chuyển tiếp, đi thẳng với tân ngữ. Không thêm
+                        "about".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">4</span><span>Suggest + -ing / that</span>
+                    </div>
+                    <div class="comparison">
+                        <div class="wrong-box">"I suggest to change the strategy."</div>
+                        <div class="right-box">"I suggest <strong>changing</strong> the strategy." / "I suggest
+                            <strong>that we change</strong>..."</div>
+                    </div>
+                    <div class="explanation">💡 Sau "suggest" dùng V-ing hoặc "that + subject + verb", không dùng "to +
+                        verb".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">5</span><span>Look forward to + -ing</span>
+                    </div>
+                    <div class="comparison">
+                        <div class="wrong-box">"I look forward to meet you."</div>
+                        <div class="right-box">"I look forward to <strong>meeting</strong> you."</div>
+                    </div>
+                    <div class="explanation">💡 "To" ở đây là giới từ, không phải to-infinitive → phải dùng V-ing sau
+                        "look forward to".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">6</span><span>According to (không phải
+                            "with")</span></div>
+                    <div class="comparison">
+                        <div class="wrong-box">"According with the report..."</div>
+                        <div class="right-box">"According <strong>to</strong> the report..."</div>
+                    </div>
+                    <div class="explanation">💡 Luôn dùng "according TO", không bao giờ dùng "according with".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">7</span><span>Information (không đếm
+                            được)</span></div>
+                    <div class="comparison">
+                        <div class="wrong-box">"I need more informations."</div>
+                        <div class="right-box">"I need more <strong>information</strong>."</div>
+                    </div>
+                    <div class="explanation">💡 "Information" là danh từ không đếm được. Muốn đếm: "pieces of
+                        information".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">8</span><span>Despite / In spite of +
+                            noun/-ing</span></div>
+                    <div class="comparison">
+                        <div class="wrong-box">"Despite of the challenges..."</div>
+                        <div class="right-box">"<strong>Despite</strong> the challenges..." / "<strong>In spite
+                                of</strong> the challenges..."</div>
+                    </div>
+                    <div class="explanation">💡 "Despite" đi trực tiếp với danh từ. "In spite of" mới cần "of".</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">9</span><span>Make/Do collocations</span>
+                    </div>
+                    <div class="comparison">
+                        <div class="wrong-box">"I will do a presentation."</div>
+                        <div class="right-box">"I will <strong>give/make</strong> a presentation."</div>
+                    </div>
+                    <div class="explanation">💡 Một số cụm từ cố định: make a decision, make progress, do research, do
+                        business.</div>
+                </div>
+
+                <div class="mistake-card">
+                    <div class="mistake-header"><span class="mistake-number">10</span><span>Countable/Uncountable với
+                            "much/many"</span></div>
+                    <div class="comparison">
+                        <div class="wrong-box">"We don't have much time and much resources."</div>
+                        <div class="right-box">"We don't have much time and <strong>many</strong> resources."</div>
+                    </div>
+                    <div class="explanation">💡 "Much" cho không đếm được (time, money, work). "Many" cho đếm được
+                        (resources, people, meetings).</div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Mẹo:</strong>
+                    <p style="margin-top:var(--space-sm)">Khi viết email, dùng Grammarly hoặc công cụ kiểm tra để phát
+                        hiện lỗi. Dần dần, bạn sẽ tự nhận ra và tránh các lỗi này.</p>
+                </div>
+
+                <div class="lesson-nav">
+                    <a href="m2-l4-collocations.html" class="btn btn-secondary">← Bài trước</a>
+                    <button class="btn btn-success btn-lg" id="complete-lesson">✓ Hoàn thành Module 2</button>
+                    <a href="../modules/module-3.html" class="btn btn-primary">Module 3 →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm2-l5';
+        document.addEventListener('DOMContentLoaded', () => {
+            if (Progress.isLessonCompleted(LESSON_ID)) {
+                const btn = document.getElementById('complete-lesson');
+                btn.textContent = '✓ Đã hoàn thành'; btn.disabled = true;
+                btn.classList.remove('btn-success'); btn.classList.add('btn-secondary');
+            }
+            document.getElementById('complete-lesson').addEventListener('click', function () {
+                Progress.completeLesson(LESSON_ID);
+                this.textContent = '✓ Đã hoàn thành'; this.disabled = true;
+                this.classList.remove('btn-success'); this.classList.add('btn-secondary');
+                App.showNotification('🎉 +60 XP! Module 2 hoàn thành!', 'success');
+            });
+        });
+    </script>
+</body>
+
+</html>

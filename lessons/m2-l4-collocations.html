@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 4: Business Collocations | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .flashcard-container {
+            max-width: 600px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .flashcard-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            text-align: center;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-2xl);
+            text-align: center;
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, rgba(163, 113, 247, 0.15) 0%, rgba(88, 166, 255, 0.15) 100%);
+            border: 2px solid rgba(163, 113, 247, 0.3);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.15) 0%, rgba(88, 166, 255, 0.15) 100%);
+            border: 2px solid rgba(63, 185, 80, 0.3);
+            transform: rotateY(180deg);
+        }
+
+        .collocation {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .meaning {
+            font-size: 1.25rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .example {
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .hint {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: var(--space-lg);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .card-counter {
+            text-align: center;
+            margin-top: var(--space-lg);
+            color: var(--text-muted);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: var(--space-3xl);
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .results h2 {
+            margin-bottom: var(--space-lg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 2</div>
+                    <ul class="nav-menu">
+                        <li><a href="m2-l1-articles.html" class="nav-link">1. Articles</a></li>
+                        <li><a href="m2-l2-articles-quiz.html" class="nav-link">2. Articles Quiz</a></li>
+                        <li><a href="m2-l3-prepositions.html" class="nav-link">3. Prepositions</a></li>
+                        <li><a href="m2-l4-collocations.html" class="nav-link active">4. Collocations</a></li>
+                        <li><a href="m2-l5-mistakes.html" class="nav-link">5. Common Mistakes</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-2.html" class="back-link">← Module 2: Grammar</a>
+            <div class="flashcard-container">
+                <header class="flashcard-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);justify-content:center;margin-bottom:var(--space-md)">
+                        <span class="badge badge-purple">🎴 Flashcards</span>
+                        <span class="badge badge-blue">15 min</span>
+                        <span class="badge badge-green">50 XP</span>
+                    </div>
+                    <h1>Business Collocations</h1>
+                    <p class="text-secondary">Collocations Kinh doanh</p>
+                </header>
+
+                <div id="flashcard-area">
+                    <div class="progress-info">
+                        <span>Thẻ <span id="current-card">1</span>/10</span>
+                        <span>Đã biết: <span id="known-count">0</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" id="progress-bar" style="width:10%"></div>
+                    </div>
+
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <div class="collocation" id="collocation"></div>
+                            <div class="hint">Nhấn để xem nghĩa</div>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <div class="meaning" id="meaning"></div>
+                            <div class="example" id="example"></div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn btn-secondary" id="unknown-btn">❌ Chưa biết</button>
+                        <button class="btn btn-success" id="known-btn">✓ Đã biết</button>
+                    </div>
+                    <div class="card-counter">Nhấn Space để lật thẻ, ← → để di chuyển</div>
+                </div>
+
+                <div class="results" id="results">
+                    <div style="font-size:4rem;margin-bottom:var(--space-lg)">🎉</div>
+                    <h2>Hoàn thành!</h2>
+                    <p class="text-secondary">Bạn đã học xong 10 business collocations</p>
+                    <div style="display:flex;justify-content:center;gap:var(--space-2xl);margin:var(--space-xl) 0">
+                        <div>
+                            <div style="font-size:2rem;color:var(--accent-green)" id="final-known">0</div>
+                            <div style="color:var(--text-muted)">Đã biết</div>
+                        </div>
+                        <div>
+                            <div style="font-size:2rem;color:var(--accent-orange)" id="final-unknown">0</div>
+                            <div style="color:var(--text-muted)">Cần ôn lại</div>
+                        </div>
+                        <div>
+                            <div style="font-size:2rem;color:var(--accent-blue)">+50</div>
+                            <div style="color:var(--text-muted)">XP</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:var(--space-md);justify-content:center">
+                        <button class="btn btn-secondary" onclick="location.reload()">🔄 Học lại</button>
+                        <a href="m2-l5-mistakes.html" class="btn btn-primary btn-lg">Bài tiếp →</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm2-l4';
+        const collocations = [
+            { phrase: "make a decision", meaning: "Đưa ra quyết định", example: "We need to make a decision about the new campaign strategy." },
+            { phrase: "run a campaign", meaning: "Chạy chiến dịch", example: "We're running a campaign on Facebook this month." },
+            { phrase: "reach an agreement", meaning: "Đạt được thỏa thuận", example: "After two hours, we reached an agreement on the budget." },
+            { phrase: "meet a deadline", meaning: "Đúng deadline", example: "We must meet the deadline for the product launch." },
+            { phrase: "launch a product", meaning: "Ra mắt sản phẩm", example: "Apple is launching a new product next week." },
+            { phrase: "conduct research", meaning: "Tiến hành nghiên cứu", example: "We conducted research on customer preferences." },
+            { phrase: "achieve goals", meaning: "Đạt mục tiêu", example: "Our team achieved all quarterly goals." },
+            { phrase: "increase awareness", meaning: "Tăng độ nhận diện", example: "The campaign increased brand awareness by 30%." },
+            { phrase: "generate leads", meaning: "Tạo lead", example: "Email marketing generated 500 new leads." },
+            { phrase: "drive traffic", meaning: "Tăng traffic", example: "SEO helps drive organic traffic to our website." }
+        ];
+
+        let currentIndex = 0, knownCount = 0, isFlipped = false;
+
+        function renderCard() {
+            const card = collocations[currentIndex];
+            document.getElementById('current-card').textContent = currentIndex + 1;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / collocations.length) * 100}%`;
+            document.getElementById('collocation').textContent = card.phrase;
+            document.getElementById('meaning').textContent = card.meaning;
+            document.getElementById('example').textContent = `"${card.example}"`;
+            document.getElementById('flashcard').classList.remove('flipped');
+            isFlipped = false;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function nextCard(known) {
+            if (known) knownCount++;
+            document.getElementById('known-count').textContent = knownCount;
+
+            currentIndex++;
+            if (currentIndex < collocations.length) {
+                renderCard();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('flashcard-area').style.display = 'none';
+            document.getElementById('results').classList.add('show');
+            document.getElementById('final-known').textContent = knownCount;
+            document.getElementById('final-unknown').textContent = collocations.length - knownCount;
+
+            Progress.completeLesson(LESSON_ID);
+            App.showNotification('🎉 +50 XP! Flashcards hoàn thành!', 'success');
+        }
+
+        document.getElementById('flashcard').addEventListener('click', flipCard);
+        document.getElementById('known-btn').addEventListener('click', () => nextCard(true));
+        document.getElementById('unknown-btn').addEventListener('click', () => nextCard(false));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+            else if (e.code === 'ArrowRight') nextCard(true);
+            else if (e.code === 'ArrowLeft') nextCard(false);
+        });
+
+        document.addEventListener('DOMContentLoaded', renderCard);
+    </script>
+</body>
+
+</html>

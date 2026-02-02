@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Handling Q&A Sessions | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-pink);
+            margin-bottom: var(--space-md);
+        }
+
+        .qa-scenario {
+            background: linear-gradient(135deg, rgba(219, 97, 162, 0.1) 0%, rgba(163, 113, 247, 0.1) 100%);
+            border: 1px solid rgba(219, 97, 162, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .example-box {
+            background: var(--bg-elevated);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            border-left: 4px solid var(--accent-pink);
+        }
+
+        .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .phrase-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+        }
+
+        .phrase-en {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .phrase-vi {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 5</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m5-l1-qa.html" class="nav-link active">1. Q&A</a></li>
+                        <li class="nav-item"><a href="m5-l2-difficult-questions.html" class="nav-link">2. Difficult
+                                Q</a></li>
+                        <li class="nav-item"><a href="m5-l3-storytelling.html" class="nav-link">3. Storytelling</a></li>
+                        <li class="nav-item"><a href="m5-l4-power-techniques.html" class="nav-link">4. Techniques</a>
+                        </li>
+                        <li class="nav-item"><a href="m5-l5-full-practice.html" class="nav-link">5. Practice</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-5.html" class="back-link">← Module 5: Advanced Presentations</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-pink">📖 Reading</span>
+                        <span class="badge badge-blue">25 min</span>
+                        <span class="badge badge-green">70 XP</span>
+                    </div>
+                    <h1>Handling Q&A Sessions</h1>
+                    <p class="text-secondary">Xử lý Phiên Hỏi Đáp</p>
+                    <p>Học cách xử lý câu hỏi từ khán giả một cách chuyên nghiệp và tự tin.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>🎯 Quy tắc Vàng khi Trả lời Câu hỏi</h3>
+                    <ol style="margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li style="margin-bottom:var(--space-sm)"><strong>Listen carefully</strong> - Lắng nghe toàn bộ
+                            câu hỏi trước khi trả lời</li>
+                        <li style="margin-bottom:var(--space-sm)"><strong>Acknowledge</strong> - Cảm ơn người hỏi</li>
+                        <li style="margin-bottom:var(--space-sm)"><strong>Repeat/Clarify</strong> - Lặp lại hoặc làm rõ
+                            câu hỏi</li>
+                        <li style="margin-bottom:var(--space-sm)"><strong>Answer concisely</strong> - Trả lời ngắn gọn,
+                            đúng trọng tâm</li>
+                        <li><strong>Check understanding</strong> - Kiểm tra xem người hỏi đã hiểu chưa</li>
+                    </ol>
+                </section>
+
+                <section class="content-section">
+                    <h3>💬 Cụm từ Mở đầu Quan trọng</h3>
+
+                    <h4 style="margin-top:var(--space-lg);color:var(--accent-blue)">Cảm ơn người hỏi:</h4>
+                    <div class="phrase-grid">
+                        <div class="phrase-card">
+                            <div class="phrase-en">"That's a great question."</div>
+                            <div class="phrase-vi">Đó là câu hỏi hay.</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Thank you for bringing that up."</div>
+                            <div class="phrase-vi">Cảm ơn bạn đã đề cập điều đó.</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"I'm glad you asked that."</div>
+                            <div class="phrase-vi">Tôi vui vì bạn đã hỏi điều đó.</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top:var(--space-lg);color:var(--accent-purple)">Làm rõ câu hỏi:</h4>
+                    <div class="phrase-grid">
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Just to make sure I understand, you're asking about...?"</div>
+                            <div class="phrase-vi">Để chắc chắn tôi hiểu đúng, bạn đang hỏi về...?</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Could you clarify what you mean by...?"</div>
+                            <div class="phrase-vi">Bạn có thể giải thích rõ ý bạn khi nói...?</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>🔄 Khi Không Biết Câu Trả Lời</h3>
+                    <p>Đừng bao giờ nói "I don't know" một cách đơn giản. Thay vào đó:</p>
+
+                    <div class="qa-scenario">
+                        <div class="example-box">
+                            <p class="phrase-en">"That's an interesting point. I don't have the exact figures right now,
+                                but I'd be happy to follow up with you after the presentation."</p>
+                            <p class="phrase-vi">Đó là điểm thú vị. Tôi không có số liệu chính xác lúc này, nhưng tôi
+                                sẵn lòng gửi thông tin cho bạn sau buổi thuyết trình.</p>
+                        </div>
+                        <div class="example-box">
+                            <p class="phrase-en">"I'm not entirely sure about that specific detail, but I can find out
+                                and get back to you."</p>
+                            <p class="phrase-vi">Tôi không hoàn toàn chắc về chi tiết cụ thể đó, nhưng tôi có thể tìm
+                                hiểu và phản hồi lại bạn.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>⏱️ Kiểm soát Thời gian Q&A</h3>
+                    <div class="phrase-grid">
+                        <div class="phrase-card">
+                            <div class="phrase-en">"We have time for one or two more questions."</div>
+                            <div class="phrase-vi">Chúng ta còn thời gian cho 1-2 câu hỏi nữa.</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"Due to time constraints, let me take one final question."</div>
+                            <div class="phrase-vi">Do hạn chế thời gian, hãy để tôi nhận câu hỏi cuối cùng.</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-en">"I'll be available after the session if you have more questions."
+                            </div>
+                            <div class="phrase-vi">Tôi sẽ sẵn sàng sau buổi nếu bạn có thêm câu hỏi.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tip-box">
+                    <h4 style="color:var(--accent-green);margin-bottom:var(--space-md)">💡 Pro Tips</h4>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li>Giữ bình tĩnh - pause vài giây trước khi trả lời</li>
+                        <li>Đọc lại câu hỏi cho cả khán giả nghe</li>
+                        <li>Nhìn vào người hỏi khi trả lời</li>
+                        <li>Không kéo dài câu trả lời - 1-2 phút là đủ</li>
+                    </ul>
+                </div>
+
+                <div class="lesson-nav">
+                    <a href="../modules/module-5.html" class="btn btn-secondary">← Quay lại Module</a>
+                    <button class="btn btn-primary btn-lg" id="complete-btn">Hoàn thành bài học ✓</button>
+                    <a href="m5-l2-difficult-questions.html" class="btn btn-secondary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm5-l1';
+        document.getElementById('complete-btn').addEventListener('click', function () {
+            Progress.completeLesson(LESSON_ID);
+            this.textContent = '✓ Đã hoàn thành';
+            this.disabled = true;
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-secondary');
+            App.showNotification('🎉 +70 XP! Bạn đã hoàn thành bài học!', 'success');
+        });
+        if (Progress.isLessonCompleted(LESSON_ID)) {
+            const btn = document.getElementById('complete-btn');
+            btn.textContent = '✓ Đã hoàn thành';
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        }
+    </script>
+</body>
+
+</html>

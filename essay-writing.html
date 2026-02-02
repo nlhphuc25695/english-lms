@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essay Writing - English LMS</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Minimalist Essay Writing Styles */
+        .page-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .step-label {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .step.active .step-number {
+            border-color: var(--accent-blue);
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        .step.active .step-label {
+            color: var(--text-primary);
+        }
+
+        .step.completed .step-number {
+            border-color: var(--accent-green);
+            background: var(--accent-green);
+            color: #fff;
+        }
+
+        .step-connector {
+            width: 48px;
+            height: 2px;
+            background: var(--border-default);
+            margin: 0 0.75rem;
+            transition: background 0.3s ease;
+        }
+
+        .step-connector.completed {
+            background: var(--accent-green);
+        }
+
+        @media (max-width: 768px) {
+            .step-label {
+                display: none;
+            }
+
+            .step-connector {
+                width: 24px;
+            }
+        }
+
+        /* Step Content */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        /* Topic Grid */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .topic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .topic-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: border-color 0.25s ease;
+            pointer-events: none;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(88, 166, 255, 0.4);
+        }
+
+        .topic-card.selected {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.06);
+        }
+
+        .topic-card.selected::after {
+            border-color: var(--accent-blue);
+        }
+
+        .topic-category {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-purple);
+            margin-bottom: 0.625rem;
+        }
+
+        .topic-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-desc {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Guide Box */
+        .guide-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .guide-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .guide-section {
+            margin-bottom: 1rem;
+        }
+
+        .guide-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .guide-section-title {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.375rem;
+        }
+
+        .guide-section-content {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Editor */
+        .editor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-default);
+            background: var(--bg-secondary);
+        }
+
+        .editor-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .editor-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .editor-badge {
+            font-size: 0.6875rem;
+            padding: 0.25rem 0.5rem;
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-blue);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .editor-stats {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .editor-textarea {
+            width: 100%;
+            min-height: 320px;
+            background: var(--bg-primary);
+            border: none;
+            padding: 1.5rem;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.9375rem;
+            line-height: 1.9;
+            resize: vertical;
+        }
+
+        .editor-textarea:focus {
+            outline: none;
+        }
+
+        .editor-textarea::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .btn-action {
+            padding: 0.875rem 1.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-action {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        .btn-primary-action:hover {
+            background: #4a9eff;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary-action {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-default);
+        }
+
+        .btn-secondary-action:hover {
+            border-color: var(--accent-blue);
+        }
+
+        /* Feedback Card */
+        .feedback-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-header {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(163, 113, 247, 0.1) 100%);
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        .feedback-score-display {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .feedback-score-label {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .feedback-badge {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.375rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-excellent {
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--accent-green);
+        }
+
+        .badge-good {
+            background: rgba(88, 166, 255, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .badge-average {
+            background: rgba(247, 129, 102, 0.15);
+            color: var(--accent-orange);
+        }
+
+        .feedback-body {
+            padding: 1.5rem;
+        }
+
+        .feedback-section-title {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .criteria-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .criteria-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .criteria-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.625rem;
+        }
+
+        .criteria-name {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .criteria-value {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .criteria-bar {
+            height: 4px;
+            background: var(--bg-elevated);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .criteria-bar-fill {
+            height: 100%;
+            background: var(--accent-blue);
+            border-radius: 2px;
+            transition: width 0.6s ease;
+        }
+
+        .advice-box {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .advice-title {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            margin-bottom: 0.75rem;
+        }
+
+        .advice-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .advice-list li {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            padding: 0.375rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .advice-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .outline-reference {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 12px;
+            padding: 1.25rem;
+            position: sticky;
+            top: 1rem;
+        }
+
+        .outline-reference-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .outline-reference-content {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        /* History Section */
+        .history-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-default);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .history-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 10px;
+            transition: border-color 0.2s ease;
+        }
+
+        .history-item:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .history-item-info {
+            flex: 1;
+        }
+
+        .history-item-topic {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .history-item-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .history-item-score {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <span class="nav-link-icon">🏠</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-section-title">Tools</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="practice-lab.html" class="nav-link">
+                                <span class="nav-link-icon">📝</span>
+                                <span>Practice Lab</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="essay-writing.html" class="nav-link active">
+                                <span class="nav-link-icon">✍️</span>
+                                <span>Essay Writing</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="nav-section-title">Modules</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="modules/module-1.html" class="nav-link"><span
+                                    class="nav-link-icon">🎙️</span><span>Pronunciation</span></a></li>
+                        <li class="nav-item"><a href="modules/module-2.html" class="nav-link"><span
+                                    class="nav-link-icon">📝</span><span>Grammar</span></a></li>
+                        <li class="nav-item"><a href="modules/module-3.html" class="nav-link"><span
+                                    class="nav-link-icon">💼</span><span>Office Comm.</span></a></li>
+                        <li class="nav-item"><a href="modules/module-4.html" class="nav-link"><span
+                                    class="nav-link-icon">🎯</span><span>Presentations</span></a></li>
+                        <li class="nav-item"><a href="modules/module-5.html" class="nav-link"><span
+                                    class="nav-link-icon">🚀</span><span>Advanced</span></a></li>
+                        <li class="nav-item"><a href="modules/module-6.html" class="nav-link"><span
+                                    class="nav-link-icon">🤝</span><span>Negotiation</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Essay Writing</h1>
+                <p>Luyện viết essay theo quy trình chuẩn với feedback chi tiết</p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Chọn Topic</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Viết Outline</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span class="step-label">Viết Essay</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <span class="step-label">Nhận Feedback</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Topic Selection -->
+            <div id="step-1" class="step-content active">
+                <h2 class="section-title">Chọn chủ đề Essay</h2>
+
+                <div class="topic-grid" id="topic-grid">
+                    <div class="topic-card" data-topic="social-media">
+                        <div class="topic-category">Marketing</div>
+                        <div class="topic-title">The Impact of Social Media Marketing on Brand Awareness</div>
+                        <div class="topic-desc">Phân tích cách social media marketing ảnh hưởng đến nhận thức thương
+                            hiệu trong thời đại số.</div>
+                    </div>
+                    <div class="topic-card" data-topic="remote-work">
+                        <div class="topic-category">Business</div>
+                        <div class="topic-title">Remote Work: Advantages and Challenges for Companies</div>
+                        <div class="topic-desc">Thảo luận về lợi ích và thách thức của làm việc từ xa đối với doanh
+                            nghiệp.</div>
+                    </div>
+                    <div class="topic-card" data-topic="communication">
+                        <div class="topic-category">Professional</div>
+                        <div class="topic-title">Effective Strategies for Workplace Communication</div>
+                        <div class="topic-desc">Khám phá các chiến lược giao tiếp hiệu quả trong môi trường công sở.
+                        </div>
+                    </div>
+                    <div class="topic-card" data-topic="ai-marketing">
+                        <div class="topic-category">Technology</div>
+                        <div class="topic-title">How AI is Transforming the Marketing Industry</div>
+                        <div class="topic-desc">Phân tích tác động của AI đến ngành marketing hiện đại.</div>
+                    </div>
+                    <div class="topic-card" data-topic="customer-experience">
+                        <div class="topic-category">Customer</div>
+                        <div class="topic-title">Building Exceptional Customer Experience in Digital Age</div>
+                        <div class="topic-desc">Xây dựng trải nghiệm khách hàng xuất sắc trong kỷ nguyên số.</div>
+                    </div>
+                    <div class="topic-card" data-topic="sustainability">
+                        <div class="topic-category">Sustainability</div>
+                        <div class="topic-title">Green Marketing: Strategies for Sustainable Business</div>
+                        <div class="topic-desc">Chiến lược marketing xanh cho doanh nghiệp bền vững.</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-action btn-primary-action" id="btn-to-outline" disabled onclick="goToStep(2)">
+                        Tiếp tục viết Outline →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Outline Writing -->
+            <div id="step-2" class="step-content">
+                <div class="section-title" id="outline-topic-title">Viết Outline</div>
+
+                <div class="guide-box">
+                    <div class="guide-title">📋 Hướng dẫn viết Outline</div>
+                    <div class="guide-section">
+                        <div class="guide-section-title">I. Introduction</div>
+                        <div class="guide-section-content">Hook, background, thesis statement</div>
+                    </div>
+                    <div class="guide-section">
+                        <div class="guide-section-title">II. Body Paragraphs (2-3 đoạn)</div>
+                        <div class="guide-section-content">Main idea + supporting points + examples</div>
+                    </div>
+                    <div class="guide-section">
+                        <div class="guide-section-title">III. Conclusion</div>
+                        <div class="guide-section-content">Restate thesis, summary, final thought</div>
+                    </div>
+                </div>
+
+                <div class="editor-card">
+                    <div class="editor-header">
+                        <div class="editor-title-group">
+                            <span class="editor-title">Outline Editor</span>
+                            <span class="editor-badge">40 điểm</span>
+                        </div>
+                        <div class="editor-stats">
+                            <span id="outline-word-count">0</span> words
+                        </div>
+                    </div>
+                    <textarea class="editor-textarea" id="outline-input" placeholder="I. Introduction
+    - Hook: [Your interesting opening]
+    - Background: [Context about the topic]
+    - Thesis: [Your main argument]
+
+II. Body Paragraph 1
+    - Main idea: [First supporting point]
+    - Evidence/Example: [Supporting details]
+
+III. Body Paragraph 2
+    - Main idea: [Second supporting point]
+    - Evidence/Example: [Supporting details]
+
+IV. Conclusion
+    - Restate thesis
+    - Summary of main points
+    - Final thought/Call to action"></textarea>
+                </div>
+
+                <div class="feedback-card" id="outline-feedback" style="display: none;">
+                    <div class="feedback-header">
+                        <div class="feedback-score-display" id="outline-score">--</div>
+                        <div class="feedback-score-label">/ 40 điểm</div>
+                    </div>
+                    <div class="feedback-body">
+                        <div class="feedback-section-title">Chi tiết đánh giá</div>
+                        <div class="criteria-grid" id="outline-criteria"></div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-action btn-secondary-action" onclick="goToStep(1)">
+                        ← Chọn lại Topic
+                    </button>
+                    <button class="btn-action btn-primary-action" onclick="gradeOutline()">
+                        Chấm Outline & Tiếp tục →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Full Essay Writing -->
+            <div id="step-3" class="step-content">
+                <div class="section-title" id="essay-topic-title">Viết Full Essay</div>
+
+                <div class="two-column">
+                    <div>
+                        <div class="editor-card">
+                            <div class="editor-header">
+                                <div class="editor-title-group">
+                                    <span class="editor-title">Essay Editor</span>
+                                    <span class="editor-badge">100 điểm</span>
+                                </div>
+                                <div class="editor-stats">
+                                    <span id="essay-word-count">0</span> / 300-500 words
+                                </div>
+                            </div>
+                            <textarea class="editor-textarea" id="essay-input" style="min-height: 450px;" placeholder="Write your full essay here based on your outline...
+
+Start with an engaging introduction that hooks the reader and presents your thesis statement.
+
+Then develop your body paragraphs with clear topic sentences, supporting evidence, and smooth transitions.
+
+Finally, conclude by restating your thesis and leaving the reader with a final thought."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="outline-reference">
+                        <div class="outline-reference-title">Your Outline</div>
+                        <div class="outline-reference-content" id="outline-reference-content">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-action btn-secondary-action" onclick="goToStep(2)">
+                        ← Sửa Outline
+                    </button>
+                    <button class="btn-action btn-primary-action" onclick="submitEssay()">
+                        Submit Essay →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Feedback -->
+            <div id="step-4" class="step-content">
+                <div class="section-title">Feedback & Đánh giá</div>
+
+                <div class="feedback-card">
+                    <div class="feedback-header">
+                        <div class="feedback-score-display" id="final-score">--</div>
+                        <div class="feedback-score-label">/ 100 điểm</div>
+                        <span class="feedback-badge badge-good" id="score-badge">Good</span>
+                    </div>
+                    <div class="feedback-body">
+                        <div class="feedback-section-title">Đánh giá theo tiêu chí</div>
+                        <div class="criteria-grid" id="final-criteria"></div>
+
+                        <div class="advice-box">
+                            <div class="advice-title">💡 Lời khuyên cải thiện</div>
+                            <ul class="advice-list" id="advice-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-action btn-primary-action" onclick="startNew()">
+                        Viết Essay mới
+                    </button>
+                    <button class="btn-action btn-secondary-action" onclick="goToStep(3)">
+                        Xem lại Essay
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section">
+                <div class="history-header">
+                    <div class="history-title">Lịch sử Essay</div>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="empty-state">Chưa có essay nào được lưu</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/progress.js"></script>
+    <script>
+        let currentStep = 1;
+        let selectedTopic = null;
+
+        const topics = {
+            'social-media': 'The Impact of Social Media Marketing on Brand Awareness',
+            'remote-work': 'Remote Work: Advantages and Challenges for Companies',
+            'communication': 'Effective Strategies for Workplace Communication',
+            'ai-marketing': 'How AI is Transforming the Marketing Industry',
+            'customer-experience': 'Building Exceptional Customer Experience in Digital Age',
+            'sustainability': 'Green Marketing: Strategies for Sustainable Business'
+        };
+
+        // Topic selection
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedTopic = card.dataset.topic;
+                document.getElementById('btn-to-outline').disabled = false;
+            });
+        });
+
+        // Word counts
+        document.getElementById('outline-input').addEventListener('input', (e) => {
+            const words = e.target.value.trim().split(/\s+/).filter(w => w.length > 0);
+            document.getElementById('outline-word-count').textContent = words.length;
+        });
+
+        document.getElementById('essay-input').addEventListener('input', (e) => {
+            const words = e.target.value.trim().split(/\s+/).filter(w => w.length > 0);
+            document.getElementById('essay-word-count').textContent = words.length;
+        });
+
+        function goToStep(step) {
+            // Update step states
+            document.querySelectorAll('.step').forEach((s, i) => {
+                s.classList.remove('active', 'completed');
+                if (i + 1 < step) s.classList.add('completed');
+                if (i + 1 === step) s.classList.add('active');
+            });
+
+            document.querySelectorAll('.step-connector').forEach((c, i) => {
+                c.classList.toggle('completed', i + 1 < step);
+            });
+
+            // Show/hide content
+            document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            currentStep = step;
+
+            // Update titles
+            if (step === 2 && selectedTopic) {
+                document.getElementById('outline-topic-title').textContent = `Viết Outline: ${topics[selectedTopic]}`;
+            }
+            if (step === 3) {
+                document.getElementById('essay-topic-title').textContent = `Viết Essay: ${topics[selectedTopic]}`;
+                document.getElementById('outline-reference-content').textContent = document.getElementById('outline-input').value || 'No outline yet';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function gradeOutline() {
+            const outline = document.getElementById('outline-input').value.trim();
+            if (outline.length < 50) { alert('Vui lòng viết outline đầy đủ hơn (ít nhất 50 ký tự).'); return; }
+
+            // Simple grading
+            let structure = 10, clarity = 10, points = 8;
+            const lower = outline.toLowerCase();
+            if (lower.includes('introduction') || lower.includes('intro')) structure += 3;
+            if (lower.includes('body') || lower.includes('paragraph')) structure += 2;
+            if (lower.includes('conclusion')) structure += 2;
+            if (lower.includes('thesis')) clarity += 3;
+            if (lower.includes('main idea') || lower.includes('point')) clarity += 2;
+            if ((outline.match(/-/g) || []).length >= 4) points += 2;
+
+            structure = Math.min(15, structure);
+            clarity = Math.min(15, clarity);
+            points = Math.min(10, points);
+            const total = structure + clarity + points;
+
+            document.getElementById('outline-score').textContent = total;
+            document.getElementById('outline-criteria').innerHTML = `
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Structure</span><span class="criteria-value">${structure}/15</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${structure / 15 * 100}%"></div></div></div>
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Main Ideas Clarity</span><span class="criteria-value">${clarity}/15</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${clarity / 15 * 100}%"></div></div></div>
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Supporting Points</span><span class="criteria-value">${points}/10</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${points / 10 * 100}%"></div></div></div>
+            `;
+            document.getElementById('outline-feedback').style.display = 'block';
+
+            setTimeout(() => goToStep(3), 1500);
+        }
+
+        function submitEssay() {
+            const essay = document.getElementById('essay-input').value.trim();
+            if (essay.length < 200) { alert('Vui lòng viết essay đầy đủ hơn (ít nhất 200 ký tự).'); return; }
+
+            const wordCount = essay.split(/\s+/).filter(w => w.length > 0).length;
+            const lower = essay.toLowerCase();
+
+            // Calculate scores
+            let content = 18, organization = 18, grammar = 18, coherence = 18;
+
+            if (wordCount >= 300) content += 4;
+            else if (wordCount >= 200) content += 2;
+
+            if (lower.includes('however') || lower.includes('moreover') || lower.includes('therefore')) {
+                coherence += 3;
+                organization += 2;
+            }
+            if (lower.includes('in conclusion') || lower.includes('to summarize')) organization += 3;
+            if (lower.includes('for example') || lower.includes('such as')) content += 2;
+
+            content = Math.min(25, content + Math.floor(Math.random() * 3));
+            organization = Math.min(25, organization + Math.floor(Math.random() * 3));
+            grammar = Math.min(25, grammar + Math.floor(Math.random() * 4));
+            coherence = Math.min(25, coherence + Math.floor(Math.random() * 3));
+
+            const total = content + organization + grammar + coherence;
+
+            // Determine badge
+            let badgeClass = 'badge-average', badgeText = 'Average';
+            if (total >= 85) { badgeClass = 'badge-excellent'; badgeText = 'Excellent'; }
+            else if (total >= 70) { badgeClass = 'badge-good'; badgeText = 'Good'; }
+
+            document.getElementById('final-score').textContent = total;
+            document.getElementById('score-badge').className = `feedback-badge ${badgeClass}`;
+            document.getElementById('score-badge').textContent = badgeText;
+
+            document.getElementById('final-criteria').innerHTML = `
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Content & Ideas</span><span class="criteria-value">${content}/25</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${content * 4}%"></div></div></div>
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Organization</span><span class="criteria-value">${organization}/25</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${organization * 4}%"></div></div></div>
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Grammar & Vocabulary</span><span class="criteria-value">${grammar}/25</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${grammar * 4}%"></div></div></div>
+                <div class="criteria-item"><div class="criteria-header"><span class="criteria-name">Coherence & Cohesion</span><span class="criteria-value">${coherence}/25</span></div><div class="criteria-bar"><div class="criteria-bar-fill" style="width: ${coherence * 4}%"></div></div></div>
+            `;
+
+            const advice = [];
+            if (content < 22) advice.push('Develop your arguments with more specific examples and evidence');
+            if (organization < 22) advice.push('Use clearer topic sentences and paragraph transitions');
+            if (grammar < 22) advice.push('Review your grammar and vary sentence structures');
+            if (coherence < 22) advice.push('Use more transition words to connect ideas smoothly');
+            if (wordCount < 300) advice.push('Expand your essay to meet the recommended word count');
+
+            document.getElementById('advice-list').innerHTML = advice.length > 0
+                ? advice.map(a => `<li>${a}</li>`).join('')
+                : '<li>Excellent work! Keep practicing to maintain this level.</li>';
+
+            // Save to history
+            const history = JSON.parse(localStorage.getItem('essayHistory') || '[]');
+            history.unshift({ topic: topics[selectedTopic], date: new Date().toLocaleDateString('vi-VN'), score: total, essay: essay });
+            localStorage.setItem('essayHistory', JSON.stringify(history.slice(0, 10)));
+            loadHistory();
+
+            goToStep(4);
+        }
+
+        function startNew() {
+            document.getElementById('outline-input').value = '';
+            document.getElementById('essay-input').value = '';
+            document.getElementById('outline-word-count').textContent = '0';
+            document.getElementById('essay-word-count').textContent = '0';
+            document.getElementById('outline-feedback').style.display = 'none';
+            document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+            selectedTopic = null;
+            document.getElementById('btn-to-outline').disabled = true;
+            goToStep(1);
+        }
+
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('essayHistory') || '[]');
+            const container = document.getElementById('history-list');
+            if (history.length === 0) {
+                container.innerHTML = '<div class="empty-state">Chưa có essay nào được lưu</div>';
+                return;
+            }
+            container.innerHTML = history.map((item, i) => `
+                <div class="history-item">
+                    <div class="history-item-info">
+                        <div class="history-item-topic">${item.topic}</div>
+                        <div class="history-item-date">${item.date}</div>
+                    </div>
+                    <div class="history-item-score">${item.score}/100</div>
+                </div>
+            `).join('');
+        }
+
+        loadHistory();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2: Opening Hooks | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-orange);
+            margin-bottom: var(--space-md);
+        }
+
+        .hook-card {
+            background: linear-gradient(135deg, rgba(210, 153, 34, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(210, 153, 34, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+
+        .hook-type {
+            background: var(--accent-orange);
+            color: white;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: var(--space-md);
+        }
+
+        .example-box {
+            background: var(--bg-elevated);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+        }
+
+        .example-en {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+            font-size: 1.125rem;
+        }
+
+        .example-vi {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 4</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m4-l1-structure.html" class="nav-link">1. Structure</a></li>
+                        <li class="nav-item"><a href="m4-l2-openings.html" class="nav-link active">2. Openings</a></li>
+                        <li class="nav-item"><a href="m4-l3-phrases.html" class="nav-link">3. Phrases</a></li>
+                        <li class="nav-item"><a href="m4-l4-data-viz.html" class="nav-link">4. Data Viz</a></li>
+                        <li class="nav-item"><a href="m4-l5-speaking.html" class="nav-link">5. Speaking</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-4.html" class="back-link">← Module 4: Presentation Skills</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-orange">📖 Reading</span>
+                        <span class="badge badge-blue">20 min</span>
+                        <span class="badge badge-green">60 XP</span>
+                    </div>
+                    <h1>Opening Hooks & Attention Grabbers</h1>
+                    <p class="text-secondary">Mở bài Thu hút</p>
+                    <p>30 giây đầu tiên quyết định khán giả có muốn nghe tiếp hay không!</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>⚡ Tầm Quan Trọng của Opening</h3>
+                    <p>Nghiên cứu cho thấy khán giả quyết định có chú ý hay không trong <strong>30 giây đầu
+                            tiên</strong>. Một opening tốt sẽ:</p>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li>Tạo ấn tượng đầu tiên mạnh mẽ</li>
+                        <li>Thu hút sự chú ý ngay lập tức</li>
+                        <li>Thiết lập tone cho toàn bài</li>
+                        <li>Khiến khán giả muốn nghe tiếp</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h3>🎣 5 Loại Hook Hiệu Quả</h3>
+
+                    <div class="hook-card">
+                        <span class="hook-type">1. Statistic Hook</span>
+                        <p style="margin-bottom:var(--space-md)">Bắt đầu bằng một con số gây shock hoặc ấn tượng</p>
+                        <div class="example-box">
+                            <p class="example-en">"Did you know that 70% of consumers abandon their shopping carts?
+                                Today, I'll show you how to recover those lost sales."</p>
+                            <p class="example-vi">Các bạn có biết 70% người tiêu dùng bỏ giỏ hàng? Hôm nay, tôi sẽ chỉ
+                                các bạn cách lấy lại doanh số đã mất đó.</p>
+                        </div>
+                    </div>
+
+                    <div class="hook-card">
+                        <span class="hook-type">2. Question Hook</span>
+                        <p style="margin-bottom:var(--space-md)">Đặt câu hỏi kích thích suy nghĩ</p>
+                        <div class="example-box">
+                            <p class="example-en">"What if I told you that you could double your conversion rate in just
+                                30 days?"</p>
+                            <p class="example-vi">Nếu tôi nói rằng bạn có thể tăng gấp đôi tỷ lệ chuyển đổi chỉ trong 30
+                                ngày thì sao?</p>
+                        </div>
+                    </div>
+
+                    <div class="hook-card">
+                        <span class="hook-type">3. Story Hook</span>
+                        <p style="margin-bottom:var(--space-md)">Kể một câu chuyện ngắn liên quan</p>
+                        <div class="example-box">
+                            <p class="example-en">"Last month, one of our clients was struggling with low engagement.
+                                After implementing our strategy, their social media reach increased by 300%. Let me
+                                share how they did it."</p>
+                            <p class="example-vi">Tháng trước, một khách hàng của chúng tôi đang gặp khó khăn với
+                                engagement thấp. Sau khi áp dụng chiến lược của chúng tôi, reach social media của họ
+                                tăng 300%. Để tôi chia sẻ họ đã làm như thế nào.</p>
+                        </div>
+                    </div>
+
+                    <div class="hook-card">
+                        <span class="hook-type">4. Quote Hook</span>
+                        <p style="margin-bottom:var(--space-md)">Trích dẫn từ người nổi tiếng hoặc chuyên gia</p>
+                        <div class="example-box">
+                            <p class="example-en">"As Seth Godin once said, 'Marketing is no longer about the stuff you
+                                make, but the stories you tell.' Today, I'll teach you how to tell better stories."</p>
+                            <p class="example-vi">Như Seth Godin từng nói, 'Marketing không còn là về sản phẩm bạn làm,
+                                mà là những câu chuyện bạn kể.' Hôm nay, tôi sẽ dạy các bạn cách kể chuyện hay hơn.</p>
+                        </div>
+                    </div>
+
+                    <div class="hook-card">
+                        <span class="hook-type">5. Imagine Hook</span>
+                        <p style="margin-bottom:var(--space-md)">Mời khán giả tưởng tượng một tình huống</p>
+                        <div class="example-box">
+                            <p class="example-en">"Imagine launching a campaign that goes viral overnight. Imagine
+                                waking up to thousands of new followers and a inbox full of inquiries. It's possible,
+                                and I'll show you how."</p>
+                            <p class="example-vi">Hãy tưởng tượng bạn ra mắt một chiến dịch viral chỉ qua một đêm. Tưởng
+                                tượng thức dậy với hàng ngàn followers mới và inbox đầy tin nhắn. Điều đó có thể, và tôi
+                                sẽ chỉ bạn cách làm.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tip-box">
+                    <h4 style="color:var(--accent-green);margin-bottom:var(--space-md)">💡 Pro Tips</h4>
+                    <ul style="list-style:disc;margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li><strong>KHÔNG</strong> bắt đầu bằng "Today I'm going to talk about..." - quá nhàm chán!</li>
+                        <li>Chuẩn bị hook kỹ và tập nói nhiều lần</li>
+                        <li>Pause 2-3 giây sau hook để tạo hiệu ứng</li>
+                        <li>Kết nối hook với nội dung chính của bài</li>
+                    </ul>
+                </div>
+
+                <div class="lesson-nav">
+                    <a href="m4-l1-structure.html" class="btn btn-secondary">← Bài trước</a>
+                    <button class="btn btn-primary btn-lg" id="complete-btn">Hoàn thành bài học ✓</button>
+                    <a href="m4-l3-phrases.html" class="btn btn-secondary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm4-l2';
+        document.getElementById('complete-btn').addEventListener('click', function () {
+            Progress.completeLesson(LESSON_ID);
+            this.textContent = '✓ Đã hoàn thành';
+            this.disabled = true;
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-secondary');
+            App.showNotification('🎉 +60 XP! Bạn đã hoàn thành bài học!', 'success');
+        });
+        if (Progress.isLessonCompleted(LESSON_ID)) {
+            const btn = document.getElementById('complete-btn');
+            btn.textContent = '✓ Đã hoàn thành';
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        }
+    </script>
+</body>
+
+</html>

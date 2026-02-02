@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2: Marketing Vocabulary | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            text-align: center;
+        }
+
+        .flashcard-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flashcard-container {
+            perspective: 1000px;
+            height: 320px;
+            margin-bottom: var(--space-xl);
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-2xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+        }
+
+        .flashcard-front {
+            background: var(--bg-card);
+            border: 2px solid var(--border-default);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, #58A6FF 0%, #A371F7 100%);
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-word {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .flashcard-phonetic {
+            font-size: 1.25rem;
+            color: var(--accent-purple);
+        }
+
+        .flashcard-hint {
+            position: absolute;
+            bottom: var(--space-lg);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .flashcard-definition {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: var(--space-md);
+        }
+
+        .flashcard-meaning {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--space-lg);
+        }
+
+        .flashcard-example {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            padding: var(--space-md);
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-md);
+        }
+
+        .flashcard-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .flashcard-feedback {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2xl);
+            margin-top: var(--space-xl);
+            padding: var(--space-lg);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+        }
+
+        .stat-item-flash {
+            text-align: center;
+        }
+
+        .stat-value-flash {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-value-flash.green {
+            color: var(--accent-green);
+        }
+
+        .stat-value-flash.orange {
+            color: var(--accent-orange);
+        }
+
+        .stat-label-flash {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span><span>Dashboard</span></a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 1</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m1-l1-ed-endings.html" class="nav-link"><span>1. -ed
+                                    Endings</span></a></li>
+                        <li class="nav-item"><a href="m1-l2-vocabulary.html" class="nav-link active"><span>2.
+                                    Vocabulary</span></a></li>
+                        <li class="nav-item"><a href="m1-l3-quiz.html" class="nav-link"><span>3. Quiz</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-1.html" class="back-link">← Module 1</a>
+            <header class="lesson-header animate-fade-in">
+                <span class="badge badge-purple">🎴 Flashcards</span>
+                <span class="badge badge-green">30 XP</span>
+                <h1>Marketing Vocabulary with -ed</h1>
+                <p class="text-secondary">Luyện từ vựng với đuôi -ed</p>
+            </header>
+            <section class="flashcard-section">
+                <div id="flashcard-container"></div>
+                <div class="stats-row">
+                    <div class="stat-item-flash">
+                        <div class="stat-value-flash green" id="known-count">0</div>
+                        <div class="stat-label-flash">Đã biết</div>
+                    </div>
+                    <div class="stat-item-flash">
+                        <div class="stat-value-flash orange" id="unknown-count">0</div>
+                        <div class="stat-label-flash">Cần ôn lại</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm1-l2';
+        const vocabulary = [
+            { word: "launched", phonetic: "/lɔːntʃt/", meaning: "ra mắt", example: "We launched the campaign." },
+            { word: "targeted", phonetic: "/ˈtɑːɡɪtɪd/", meaning: "nhắm mục tiêu", example: "Ads targeted professionals." },
+            { word: "engaged", phonetic: "/ɪnˈɡeɪdʒd/", meaning: "tương tác", example: "Users engaged with content." },
+            { word: "increased", phonetic: "/ɪnˈkriːst/", meaning: "tăng lên", example: "Sales increased by 20%." },
+            { word: "analyzed", phonetic: "/ˈænəlaɪzd/", meaning: "phân tích", example: "We analyzed the data." },
+            { word: "optimized", phonetic: "/ˈɒptɪmaɪzd/", meaning: "tối ưu hóa", example: "Page was optimized." },
+            { word: "improved", phonetic: "/ɪmˈpruːvd/", meaning: "cải thiện", example: "Rates improved." },
+            { word: "reached", phonetic: "/riːtʃt/", meaning: "tiếp cận", example: "Post reached 1M users." }
+        ];
+        let currentIndex = 0, isFlipped = false, knownCount = 0, unknownCount = 0;
+        function render() {
+            const c = vocabulary[currentIndex];
+            document.getElementById('flashcard-container').innerHTML = `
+                <div style="text-align:center;margin-bottom:1rem;color:var(--text-muted)">${currentIndex + 1}/${vocabulary.length}</div>
+                <div class="flashcard-container">
+                    <div class="flashcard ${isFlipped ? 'flipped' : ''}" onclick="flip()">
+                        <div class="flashcard-face flashcard-front"><div class="flashcard-word">${c.word}</div><div class="flashcard-phonetic">${c.phonetic}</div><div class="flashcard-hint">Click để xem nghĩa</div></div>
+                        <div class="flashcard-face flashcard-back"><div class="flashcard-definition">${c.word}</div><div class="flashcard-meaning">${c.meaning}</div><div class="flashcard-example">"${c.example}"</div></div>
+                    </div>
+                </div>
+                <div class="flashcard-actions">
+                    <button class="btn btn-secondary" onclick="prev()" ${currentIndex === 0 ? 'disabled' : ''}>← Trước</button>
+                    <button class="btn btn-outline" onclick="flip()">🔄 Lật</button>
+                    <button class="btn btn-primary" onclick="next()">${currentIndex === vocabulary.length - 1 ? 'Xong ✓' : 'Tiếp →'}</button>
+                </div>
+                <div class="flashcard-feedback">
+                    <button class="btn" style="background:var(--accent-green);color:white" onclick="markKnown()">✓ Đã biết</button>
+                    <button class="btn" style="background:var(--accent-orange);color:white" onclick="markUnknown()">✗ Chưa biết</button>
+                </div>`;
+        }
+        function flip() { isFlipped = !isFlipped; render(); }
+        function next() { if (currentIndex < vocabulary.length - 1) { currentIndex++; isFlipped = false; render(); } else complete(); }
+        function prev() { if (currentIndex > 0) { currentIndex--; isFlipped = false; render(); } }
+        function markKnown() { Progress.updateVocabulary(vocabulary[currentIndex].word, true); knownCount++; document.getElementById('known-count').textContent = knownCount; next(); }
+        function markUnknown() { Progress.updateVocabulary(vocabulary[currentIndex].word, false); unknownCount++; document.getElementById('unknown-count').textContent = unknownCount; next(); }
+        function complete() {
+            Progress.completeLesson(LESSON_ID);
+            document.getElementById('flashcard-container').innerHTML = `<div class="lesson-header"><div style="font-size:4rem">🎉</div><h2>Hoàn thành!</h2><p>Đã biết: ${knownCount} | Cần ôn: ${unknownCount}</p><a href="m1-l3-quiz.html" class="btn btn-primary btn-lg mt-lg">Làm Quiz →</a></div>`;
+        }
+        document.addEventListener('DOMContentLoaded', render);
+        document.addEventListener('keydown', e => { if (e.key === ' ') flip(); if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
+    </script>
+</body>
+
+</html>

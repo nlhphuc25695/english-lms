@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Presentation Phrases | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+            text-align: center;
+        }
+
+        .flashcard-container {
+            max-width: 600px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .flashcard {
+            width: 100%;
+            min-height: 300px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-2xl);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, rgba(210, 153, 34, 0.15) 0%, rgba(210, 153, 34, 0.05) 100%);
+            border: 2px solid rgba(210, 153, 34, 0.3);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.15) 0%, rgba(88, 166, 255, 0.05) 100%);
+            border: 2px solid rgba(88, 166, 255, 0.3);
+            transform: rotateY(180deg);
+        }
+
+        .card-category {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .card-phrase {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .card-translation {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .card-hint {
+            font-size: 0.875rem;
+            color: var(--accent-orange);
+            margin-top: var(--space-lg);
+        }
+
+        .progress-section {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+        }
+
+        .progress-dot.active {
+            background: var(--accent-orange);
+        }
+
+        .progress-dot.completed {
+            background: var(--accent-green);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .card-counter {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: var(--space-lg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span>Dashboard</a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 4</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m4-l1-structure.html" class="nav-link">1. Structure</a></li>
+                        <li class="nav-item"><a href="m4-l2-openings.html" class="nav-link">2. Openings</a></li>
+                        <li class="nav-item"><a href="m4-l3-phrases.html" class="nav-link active">3. Phrases</a></li>
+                        <li class="nav-item"><a href="m4-l4-data-viz.html" class="nav-link">4. Data Viz</a></li>
+                        <li class="nav-item"><a href="m4-l5-speaking.html" class="nav-link">5. Speaking</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-4.html" class="back-link">← Module 4: Presentation Skills</a>
+            <header class="lesson-header animate-fade-in">
+                <div style="display:flex;gap:var(--space-sm);justify-content:center;margin-bottom:var(--space-md)">
+                    <span class="badge badge-purple">🎴 Flashcard</span>
+                    <span class="badge badge-blue">15 min</span>
+                    <span class="badge badge-green">50 XP</span>
+                </div>
+                <h1>Presentation Phrases</h1>
+                <p class="text-secondary">Cụm từ Thuyết trình</p>
+                <p>Học thuộc 12 cụm từ quan trọng nhất khi thuyết trình bằng tiếng Anh.</p>
+            </header>
+
+            <div class="progress-section" id="progress-dots"></div>
+            <div class="card-counter" id="card-counter">Card 1 / 12</div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard" onclick="flipCard()">
+                    <div class="flashcard-face flashcard-front">
+                        <div class="card-category" id="card-category"></div>
+                        <div class="card-phrase" id="card-phrase"></div>
+                        <div class="card-hint">👆 Click để xem nghĩa</div>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <div class="card-translation" id="card-translation"></div>
+                        <div class="card-hint" style="color:var(--accent-blue)">👆 Click để xem phrase tiếp</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="prev-btn">← Trước</button>
+                <button class="btn btn-outline" id="shuffle-btn">🔀 Xáo trộn</button>
+                <button class="btn btn-primary" id="next-btn">Tiếp →</button>
+            </div>
+
+            <div style="text-align:center;margin-top:var(--space-2xl)">
+                <button class="btn btn-primary btn-lg" id="complete-btn">Hoàn thành bài học ✓</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm4-l3';
+        const flashcards = [
+            { category: "Opening", phrase: "Good morning/afternoon everyone.", translation: "Chào buổi sáng/chiều mọi người." },
+            { category: "Opening", phrase: "Thank you for joining me today.", translation: "Cảm ơn các bạn đã tham gia hôm nay." },
+            { category: "Agenda", phrase: "I'll be covering three main areas.", translation: "Tôi sẽ trình bày 3 phần chính." },
+            { category: "Transition", phrase: "Let's move on to...", translation: "Hãy chuyển sang..." },
+            { category: "Transition", phrase: "This brings me to my next point.", translation: "Điều này dẫn tôi đến điểm tiếp theo." },
+            { category: "Data", phrase: "As you can see from this chart...", translation: "Như các bạn thấy từ biểu đồ này..." },
+            { category: "Data", phrase: "This graph shows that...", translation: "Biểu đồ này cho thấy rằng..." },
+            { category: "Emphasis", phrase: "I'd like to highlight that...", translation: "Tôi muốn nhấn mạnh rằng..." },
+            { category: "Emphasis", phrase: "The key takeaway here is...", translation: "Điểm quan trọng ở đây là..." },
+            { category: "Summary", phrase: "To summarize...", translation: "Tóm tắt lại..." },
+            { category: "Closing", phrase: "In conclusion...", translation: "Để kết luận..." },
+            { category: "Q&A", phrase: "I'd be happy to take any questions.", translation: "Tôi sẵn lòng trả lời bất kỳ câu hỏi nào." }
+        ];
+
+        let currentIndex = 0;
+        let cards = [...flashcards];
+
+        function renderCard() {
+            const card = cards[currentIndex];
+            document.getElementById('card-category').textContent = card.category;
+            document.getElementById('card-phrase').textContent = card.phrase;
+            document.getElementById('card-translation').textContent = card.translation;
+            document.getElementById('card-counter').textContent = `Card ${currentIndex + 1} / ${cards.length}`;
+            document.getElementById('flashcard').classList.remove('flipped');
+            renderDots();
+        }
+
+        function renderDots() {
+            const dots = cards.map((_, i) => {
+                let cls = 'progress-dot';
+                if (i < currentIndex) cls += ' completed';
+                else if (i === currentIndex) cls += ' active';
+                return `<div class="${cls}"></div>`;
+            }).join('');
+            document.getElementById('progress-dots').innerHTML = dots;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                renderCard();
+            }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCard();
+            }
+        }
+
+        function shuffleCards() {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+            App.showNotification('🔀 Đã xáo trộn cards!', 'info');
+        }
+
+        document.getElementById('next-btn').addEventListener('click', nextCard);
+        document.getElementById('prev-btn').addEventListener('click', prevCard);
+        document.getElementById('shuffle-btn').addEventListener('click', shuffleCards);
+
+        document.getElementById('complete-btn').addEventListener('click', function () {
+            Progress.completeLesson(LESSON_ID);
+            this.textContent = '✓ Đã hoàn thành';
+            this.disabled = true;
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-secondary');
+            App.showNotification('🎉 +50 XP! Bạn đã hoàn thành flashcards!', 'success');
+        });
+
+        if (Progress.isLessonCompleted(LESSON_ID)) {
+            const btn = document.getElementById('complete-btn');
+            btn.textContent = '✓ Đã hoàn thành';
+            btn.disabled = true;
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-secondary');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCard);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 4: Word Linking | English LMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .lesson-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .lesson-content {
+            max-width: 800px;
+        }
+
+        .content-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-section h3 {
+            color: var(--accent-blue);
+            margin-bottom: var(--space-md);
+        }
+
+        .rule-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent-blue);
+            padding: var(--space-lg);
+            margin: var(--space-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .example-box {
+            background: var(--bg-elevated);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            font-size: 1.25rem;
+        }
+
+        .linked {
+            color: var(--accent-green);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .practice-box {
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1) 0%, rgba(88, 166, 255, 0.1) 100%);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, rgba(247, 129, 102, 0.1) 0%, rgba(240, 198, 116, 0.1) 100%);
+            border: 1px solid rgba(247, 129, 102, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-default);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-md) 0;
+        }
+
+        th,
+        td {
+            padding: var(--space-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        th {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <div class="logo-text">English LMS</div>
+                </div>
+                <nav class="nav-section">
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="../index.html" class="nav-link"><span
+                                    class="nav-link-icon">🏠</span><span>Dashboard</span></a></li>
+                    </ul>
+                    <div class="nav-section-title">Module 1</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item"><a href="m1-l1-ed-endings.html" class="nav-link">1. -ed Endings</a></li>
+                        <li class="nav-item"><a href="m1-l2-vocabulary.html" class="nav-link">2. Vocabulary</a></li>
+                        <li class="nav-item"><a href="m1-l3-quiz.html" class="nav-link">3. Quiz</a></li>
+                        <li class="nav-item"><a href="m1-l4-word-linking.html" class="nav-link active">4. Word
+                                Linking</a></li>
+                        <li class="nav-item"><a href="m1-l5-speaking.html" class="nav-link">5. Speaking</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main class="main-content">
+            <a href="../modules/module-1.html" class="back-link">← Module 1: Pronunciation</a>
+            <div class="lesson-content">
+                <header class="lesson-header animate-fade-in">
+                    <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md)">
+                        <span class="badge badge-blue">📖 Reading</span>
+                        <span class="badge badge-purple">20 min</span>
+                        <span class="badge badge-green">60 XP</span>
+                    </div>
+                    <h1>Word Linking & Connected Speech</h1>
+                    <p class="text-secondary">Nối âm & Nói liền mạch</p>
+                    <p>Học cách nối âm tự nhiên giữa các từ để nói tiếng Anh trôi chảy như native speaker.</p>
+                </header>
+
+                <section class="content-section">
+                    <h3>🔗 Word Linking là gì?</h3>
+                    <p>Word linking (nối âm) là hiện tượng các từ trong câu được nói liền với nhau, không tách rời từng
+                        từ. Đây là key để nói tiếng Anh tự nhiên và dễ hiểu.</p>
+                    <div class="example-box">
+                        <strong>Không nối âm:</strong> "Check | it | out"<br>
+                        <strong>Nối âm:</strong> "<span class="linked">Che-ki-tout</span>" 🔊
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>📚 4 Quy tắc Nối âm Chính</h3>
+
+                    <div class="rule-box">
+                        <h4 style="color:var(--accent-purple)">Rule 1: Consonant → Vowel</h4>
+                        <p>Khi từ kết thúc bằng phụ âm, từ tiếp theo bắt đầu bằng nguyên âm → nối lại</p>
+                    </div>
+                    <div class="example-box">
+                        "look<span class="linked">_a</span>t it" → "loo-<span class="linked">ka</span>-tit"<br>
+                        "check<span class="linked">_o</span>ut" → "che-<span class="linked">kout</span>"<br>
+                        "turn<span class="linked">_i</span>t on" → "tur-<span class="linked">ni</span>-ton"
+                    </div>
+
+                    <div class="rule-box" style="border-color:var(--accent-green)">
+                        <h4 style="color:var(--accent-green)">Rule 2: Consonant → Same Consonant</h4>
+                        <p>Khi 2 từ có cùng phụ âm cuối/đầu → nói 1 lần thôi</p>
+                    </div>
+                    <div class="example-box">
+                        "what<span class="linked">_t</span>ime" → "wha<span class="linked">-t</span>ime"<br>
+                        "black<span class="linked">_c</span>offee" → "bla<span class="linked">-c</span>offee"<br>
+                        "big<span class="linked">_g</span>oal" → "bi<span class="linked">-g</span>oal"
+                    </div>
+
+                    <div class="rule-box" style="border-color:var(--accent-orange)">
+                        <h4 style="color:var(--accent-orange)">Rule 3: Vowel → Vowel (add /w/ or /j/)</h4>
+                        <p>Khi 2 nguyên âm gặp nhau → thêm âm /w/ hoặc /j/ để nối</p>
+                    </div>
+                    <div class="example-box">
+                        "go<span class="linked">_o</span>n" → "go-<span class="linked">w</span>-on"<br>
+                        "we<span class="linked">_a</span>re" → "we-<span class="linked">y</span>-are"<br>
+                        "do<span class="linked">_i</span>t" → "do-<span class="linked">w</span>-it"
+                    </div>
+
+                    <div class="rule-box" style="border-color:var(--accent-blue)">
+                        <h4 style="color:var(--accent-blue)">Rule 4: T/D giữa 2 phụ âm → nuốt âm</h4>
+                        <p>Âm /t/ hoặc /d/ ở giữa 2 phụ âm thường bị "nuốt"</p>
+                    </div>
+                    <div class="example-box">
+                        "las<span class="linked" style="text-decoration:line-through">t</span> week" → "las' week"<br>
+                        "mus<span class="linked" style="text-decoration:line-through">t</span> be" → "mus' be"<br>
+                        "ol<span class="linked" style="text-decoration:line-through">d</span> man" → "ol' man"
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>💼 Ví dụ trong Marketing Context</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phrase</th>
+                                <th>Linked Version</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Look at the data</td>
+                                <td>Loo-<strong>ka</strong>-the-data</td>
+                            </tr>
+                            <tr>
+                                <td>Check it out</td>
+                                <td>Che-<strong>ki</strong>-tout</td>
+                            </tr>
+                            <tr>
+                                <td>Send it over</td>
+                                <td>Sen-<strong>di</strong>-tover</td>
+                            </tr>
+                            <tr>
+                                <td>What about the budget?</td>
+                                <td>Wha-<strong>ta</strong>bout-the-budget</td>
+                            </tr>
+                            <tr>
+                                <td>Let's update the campaign</td>
+                                <td>Let-<strong>su</strong>pdate-the-campaign</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <div class="practice-box">
+                    <h4 style="color:var(--accent-green)">🎯 Bài tập thực hành</h4>
+                    <p>Đọc to các câu sau, áp dụng nối âm:</p>
+                    <ol style="margin-left:var(--space-xl);color:var(--text-secondary)">
+                        <li style="margin-bottom:var(--space-md)">"Can I get an update on the campaign?"</li>
+                        <li style="margin-bottom:var(--space-md)">"Let's run it again next week."</li>
+                        <li style="margin-bottom:var(--space-md)">"Check out our latest ad."</li>
+                        <li>"Send it over to the client."</li>
+                    </ol>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Mẹo luyện tập:</strong>
+                    <p style="margin-top:var(--space-sm)">Nghe podcast marketing và chú ý cách native speakers nối âm.
+                        Lặp lại theo họ, bắt đầu chậm rồi tăng tốc dần.</p>
+                </div>
+
+                <div class="lesson-nav">
+                    <a href="m1-l3-quiz.html" class="btn btn-secondary">← Bài trước</a>
+                    <button class="btn btn-success btn-lg" id="complete-lesson">✓ Hoàn thành bài học</button>
+                    <a href="m1-l5-speaking.html" class="btn btn-primary">Bài tiếp →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/data.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const LESSON_ID = 'm1-l4';
+        document.addEventListener('DOMContentLoaded', () => {
+            if (Progress.isLessonCompleted(LESSON_ID)) {
+                const btn = document.getElementById('complete-lesson');
+                btn.textContent = '✓ Đã hoàn thành';
+                btn.disabled = true;
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-secondary');
+            }
+            document.getElementById('complete-lesson').addEventListener('click', function () {
+                Progress.completeLesson(LESSON_ID);
+                this.textContent = '✓ Đã hoàn thành';
+                this.disabled = true;
+                this.classList.remove('btn-success');
+                this.classList.add('btn-secondary');
+                App.showNotification('🎉 +60 XP! Bài học hoàn thành!', 'success');
+            });
+        });
+    </script>
+</body>
+
+</html>
